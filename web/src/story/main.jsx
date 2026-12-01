@@ -93,29 +93,6 @@ function activityFor(state) {
   return { status: 'watching' };
 }
 
-/** A made-up news site: the protection understands it, and stays quiet. */
-function NewsPage() {
-  const stories = [
-    ['Meteo', 'Sole su quasi tutta Italia nel fine settimana, piogge al Nord da lunedì.'],
-    ['Sport', 'Coppa: tre partite decise ai rigori, sorprese nei quarti di finale.'],
-    ['Economia', 'Borse europee in rialzo, spread stabile dopo i dati sull’inflazione.'],
-  ];
-  return (
-    <div className="news">
-      <div className="news-masthead">Il Quotidiano Esempio</div>
-      <div className="news-hero" />
-      <h2>Ponte dell’Immacolata: il traffico atteso sulle autostrade</h2>
-      <p className="secondary">Le partenze si concentrano venerdì pomeriggio. I consigli per chi viaggia.</p>
-      {stories.map(([section, text]) => (
-        <div key={section} className="news-story">
-          <span className="tint bold footnote">{section.toUpperCase()}</span>
-          <div>{text}</div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 /** A social app around the sponsored post. */
 function SocialApp() {
   return (
@@ -164,7 +141,7 @@ function Keyboard() {
 /** A site as the person reaches it: the address typed in the bar, the page loading, then the page. */
 function Safari({ screen, blocked, delay = 0 }) {
   const path = pages[screen];
-  const address = screen === 'news' ? 'quotidiano.example' : pageFor(path).address;
+  const address = pageFor(path).address;
   const [typed, setTyped] = useState(0);
   const [phase, setPhase] = useState('typing');
   useEffect(() => {
@@ -177,7 +154,7 @@ function Safari({ screen, blocked, delay = 0 }) {
   return (
     <div className="browser" style={{ zIndex: 1 }}>
       <div className="browser-page">
-        {phase === 'loaded' && (screen === 'news' ? <NewsPage /> : <iframe className="demo-frame" src={path} title={address} />)}
+        {phase === 'loaded' && <iframe className="demo-frame" src={path} title={address} />}
         {phase === 'loaded' && blocked && <BlockedPage address={address} />}
       </div>
       {phase === 'typing' ? (
@@ -354,11 +331,11 @@ function Onboarding({ step }) {
  * and the Live Activity. The system's own prompts, with what each is for. Location isn't among them:
  * it's asked only when Maria looks for a pharmacy.
  */
-const permissionSteps = ['permIntro', 'permScreenTime', 'permFilter', 'permDone'];
+const permissionSteps = ['permScreenTime', 'permFilter', 'permDone'];
 const permissions = [
-  { id: 'screenTime', icon: <Hourglass size={22} weight="fill" />, title: 'Tempo di utilizzo', detail: 'Blocca i siti illegali, in ogni browser', grantedAt: 2 },
-  { id: 'filter', icon: <Funnel size={22} weight="fill" />, title: 'Filtro contenuti', detail: 'Controlla le pagine mentre si aprono', grantedAt: 3 },
-  { id: 'live', icon: <Rectangle size={22} weight="fill" />, title: 'Attività Live', detail: 'Uno scudo discreto nella Dynamic Island', grantedAt: 3 },
+  { id: 'screenTime', icon: <Hourglass size={22} weight="fill" />, title: 'Tempo di utilizzo', detail: 'Blocca i siti illegali, in ogni browser', grantedAt: 1 },
+  { id: 'filter', icon: <Funnel size={22} weight="fill" />, title: 'Filtro contenuti', detail: 'Controlla le pagine mentre si aprono', grantedAt: 2 },
+  { id: 'live', icon: <Rectangle size={22} weight="fill" />, title: 'Attività Live', detail: 'Uno scudo discreto nella Dynamic Island', grantedAt: 2 },
 ];
 
 /** The system's alert, as iOS draws it, with the button Maria taps pressed after a beat. */

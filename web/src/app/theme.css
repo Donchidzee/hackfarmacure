@@ -310,12 +310,7 @@
 .screen .blocked-page { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 0 36px 80px; background: #f2f2f7; }
 .screen .toast { position: absolute; left: 50%; bottom: calc(var(--safe-bottom) + 62px); z-index: 6; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; white-space: nowrap; animation: banner-in 0.45s ease-out; }
 
-/* The story's made-up sites: a news page and a social app around the sponsored post */
-.screen .news { height: 100%; overflow: hidden; padding: 8px 20px 120px; background: #fff; color: #111; }
-.screen .news-masthead { font: 700 26px/1.2 'New York', Georgia, serif; padding: 6px 0 12px; border-bottom: 1px solid #e5e5ea; }
-.screen .news-hero { height: 170px; margin: 16px 0 12px; border-radius: 14px; background: linear-gradient(135deg, #8ec5fc, #e0c3fc); }
-.screen .news h2 { margin: 0 0 6px; font: 700 22px/1.25 'New York', Georgia, serif; }
-.screen .news-story { display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-top: 1px solid #e5e5ea; }
+/* The story's made-up social app, around the sponsored post */
 .screen .social { position: absolute; inset: 0; display: flex; flex-direction: column; padding-top: var(--safe-top); background: #fff; color: #000; }
 .screen .social-top { display: flex; justify-content: space-between; align-items: center; padding: 4px 18px 10px; }
 .screen .social-logo { font: 700 26px/1 -apple-system, sans-serif; letter-spacing: -0.5px; }
