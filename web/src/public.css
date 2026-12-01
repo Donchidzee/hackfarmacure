@@ -1,0 +1,15 @@
+/* The public web app: the app fills the window like any site. On a computer it sits in a phone-width column. */
+.public { position: fixed; inset: 0; display: flex; justify-content: center; }
+.public-screen { position: relative; width: 100%; max-width: 520px; height: 100%; }
+@media (min-width: 640px) {
+  .public { padding: 16px 0; }
+  .public-screen { border-radius: 32px; overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12); }
+}
+/* Everyone can see where the keyboard is. */
+.public :focus-visible { outline: 3px solid #0088ff; outline-offset: 2px; border-radius: 8px; }
+/* Still for whoever asks the system for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .public *, .public *::before, .public *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.public-brand { display: none; }

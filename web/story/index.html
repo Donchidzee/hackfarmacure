@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FarmaCure</title>
+<style>
+/* Two synced views (the real scene | what FarmaCure sees) above an Apple-style player, as in VEDETTA.
+   Type is the system font on Apple's text styles; colors are Apple's system colors, light like the app, with its blue.
+   The real scene is our iPhone, with the app's own styles; everything else here is scoped to the page's panels. */
+:root, .view {
+  color-scheme: light;
+  --bg: #F2F2F7;
+  --surface: #FFFFFF;
+  --fill: rgba(118, 118, 128, .12);
+  --fill-hover: rgba(118, 118, 128, .2);
+  --track: rgba(0, 0, 0, .12);
+  --label: #000000;
+  --label-2: rgba(60, 60, 67, .75);
+  --label-3: rgba(60, 60, 67, .3);
+  --accent: #0088FF;
+  --accent-hover: #0077E6;
+  --accent-text: #0088FF;
+  --sure: #0088FF;
+  --ok: #34C759;
+  --danger: #FF383C;
+  --glass: rgba(255, 255, 255, .65);
+  --glass-edge: rgba(0, 0, 0, .08);
+  --glass-shine: rgba(255, 255, 255, .8);
+  --glass-drop: rgba(0, 0, 0, .08);
+  --sheet: rgba(255, 255, 255, .9);
+  --segment: #FFFFFF;
+  --group: #F2F2F7;
+  --hairline: rgba(60, 60, 67, .12);
+}
+:root {
+  --radius: 20px;
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px));
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--label);
+  font: 400 .9375rem/1.34 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+:where(.top, .rail, .start) button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--label);
+  font: 600 .9375rem/1 var(--font);
+  cursor: pointer;
+}
+:where(.top, .rail, .start) button:hover { background: var(--fill-hover); }
+:where(.top, .rail, .start) button:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.icon-btn { width: 44px; padding: 0; display: grid; place-items: center; flex: none; }
+.icon-btn svg { width: 20px; height: 20px; fill: currentColor; }
+:where(.top, .rail, .start) .glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  backdrop-filter: blur(24px) saturate(1.8);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 4px 16px var(--glass-drop);
+}
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.brand { display: flex; align-items: center; gap: 12px; margin-right: auto; min-width: 0; }
+.mark { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.mark svg { width: 40px; height: 40px; }
+h1 { margin: 0; font: 700 1.375rem/1.27 var(--font); }
+.sub { margin: 0; color: var(--label-2); font-size: .8125rem; line-height: 1.385; }
+/* Language: a segmented control, like Apple's */
+.status { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border-radius: 999px; font-weight: 600; }
+.status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.status[data-state="bad"] { background: var(--danger); border-color: var(--danger); color: #FFFFFF; }
+.status[data-state="bad"] .dot { background: #FFFFFF; }
+
+/* The two views */
+.views { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; min-height: 0; }
+.view { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-radius: var(--radius); background: var(--surface); color: var(--label); }
+.tag { position: absolute; z-index: 4; top: 12px; left: 12px; padding: 6px 12px; border-radius: 999px; font-size: .8125rem; line-height: 1.385; font-weight: 600; pointer-events: none; }
+.tag-accent { background: var(--accent); color: #FFFFFF; }
+
+/* The real scene: the iPhone goes here. */
+.scene { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 50% 30%, #f6f7f9, #dfe2e8); }
+
+/* What FarmaCure's AI does: three rows in one grouped list, like Settings. */
+.behind { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 64px 32px 32px; }
+.behind .group { border-radius: 16px; background: var(--group); overflow: hidden; }
+.behind .row { display: grid; grid-template-columns: 28px 1fr; gap: 14px; padding: 18px 20px; opacity: .35; transition: opacity .4s; }
+.behind .row + .row { box-shadow: inset 0 1px 0 var(--hairline); }
+.behind .row.reached { opacity: 1; }
+.behind .glyph { width: 28px; height: 28px; color: var(--label-3); }
+.behind .glyph svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.behind .row.reached .glyph { color: var(--accent-text); }
+.behind .row.ok .glyph { color: var(--ok); }
+.behind .row.bad .glyph { color: var(--danger); }
+.behind .row h3 { margin: 2px 0 0; font-size: 1.0625rem; line-height: 1.3; font-weight: 600; }
+.behind .row .how { margin: 2px 0 0; color: var(--label-2); font-size: .8125rem; line-height: 1.38; }
+.behind .understood { margin: 10px 0 0; font-size: 1.1875rem; line-height: 1.4; }
+.behind .result { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 1.375rem; line-height: 1.2; font-weight: 600; }
+.behind .result svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.behind .result.yes { color: var(--label); }
+.behind .result.no, .behind .result.skip, .behind .result.checking { color: var(--label-2); }
+.behind .result.listed { color: var(--ok); }
+.behind .result.illegal { color: var(--danger); }
+.behind .seller { display: block; margin-top: 4px; color: var(--label-2); font-size: .9375rem; }
+.behind .outcome { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; color: var(--label-2); font-size: .9375rem; }
+.behind .outcome span { display: inline-flex; align-items: center; gap: 6px; }
+.behind .outcome svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.behind .checking svg { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.new { animation: appear .4s ease-out both; }
+@keyframes appear { from { opacity: 0; } }
+.behind .footnote { display: flex; align-items: center; gap: 6px; margin: 12px 4px 0; color: var(--label-2); font-size: .8125rem; line-height: 1.38; }
+.behind .footnote svg { width: 14px; height: 14px; flex: none; fill: currentColor; }
+
+/* What each step shows, in words: the explanation beside the phone, instead of subtitles over it */
+.behind .step-line { margin: 0 4px 20px; font: 600 1.375rem/1.3 var(--font); text-wrap: balance; }
+.behind .answer { margin: 8px 0 0; font-size: 1.1875rem; line-height: 1.4; }
+.behind .row.warn .glyph { color: var(--danger); }
+.behind .row.warn .answer { color: var(--danger); font-weight: 600; }
+
+/* The ending: what FarmaCure did, and what it kept to itself. */
+.behind .summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.behind .stat { padding: 22px 20px; }
+.behind .stat + .stat { box-shadow: inset 1px 0 0 var(--hairline); }
+.behind .stat b { display: block; font-size: 3rem; line-height: 1; font-weight: 600; letter-spacing: -.02em; }
+.behind .stat span { display: block; margin-top: 8px; color: var(--label-2); font-size: .875rem; line-height: 1.35; }
+.behind .animate .stat { animation: appear .5s ease-out both; animation-delay: calc(var(--i) * 150ms); }
+@media (max-width: 1180px) { .behind .summary { grid-template-columns: minmax(0, 1fr); } .behind .stat + .stat { box-shadow: inset 0 1px 0 var(--hairline); } }
+
+/* Start card */
+.start { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, .45); }
+.card { width: min(560px, 100%); max-height: 100%; overflow: auto; padding: 28px; border-radius: 28px; background: var(--sheet); }
+.card h2 { margin: 0 0 8px; font: 700 1.75rem/1.214 var(--font); text-wrap: balance; }
+.card p { margin: 0; color: var(--label-2); font-size: 1.0625rem; line-height: 1.294; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.cta button { padding: 0 24px; font-size: 1.0625rem; }
+.cta .primary { background: var(--accent); color: #FFFFFF; }
+.cta .primary:hover { background: var(--accent-hover); }
+
+
+/* Rail: an Apple-style player */
+.rail { display: flex; justify-content: center; }
+.player { display: flex; align-items: center; gap: 8px; width: min(640px, 100%); padding: 6px 10px; border-radius: 999px; }
+.player .icon-btn { background: transparent; }
+.player .icon-btn:hover { background: var(--fill); }
+.player .icon-btn[aria-pressed="false"] { color: var(--label-2); }
+.scrub { position: relative; flex: 1; min-width: 0; height: 44px; display: flex; align-items: center; border-radius: 999px; cursor: pointer; touch-action: none; }
+.scrub:focus { outline: none; }
+.track { display: flex; gap: 3px; width: 100%; height: 8px; }
+.seg { position: relative; min-width: 0; height: 100%; overflow: hidden; border-radius: 4px; background: var(--track); }
+.seg i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--label); }
+.tip { position: absolute; bottom: calc(100% + 8px); left: 0; padding: 6px 12px; border-radius: 999px; white-space: nowrap; font-size: .8125rem; line-height: 1.385; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; }
+
+@media (max-width: 860px) {
+  body { height: auto; min-height: 100%; overflow: auto; }
+  .views { grid-template-columns: minmax(0, 1fr); }
+  .view { height: 70vh; min-height: 420px; }
+  .start { position: fixed; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" width="100%" height="100%"><defs><radialGradient id="mf" cx="50%" cy="46%" r="62%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d5e9ee"/></radialGradient><linearGradient id="mt" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#5fd3bd" stop-opacity="0"/><stop offset="0.65" stop-color="#5fd3bd" stop-opacity="0.75"/><stop offset="1" stop-color="#efc15e"/></linearGradient><radialGradient id="mh"><stop offset="0" stop-color="#fff"/><stop offset="0.35" stop-color="#9af2dd"/><stop offset="1" stop-color="#5fd3bd" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" fill="url(#mf)"/><path d="M33.5 28.4 A33 33 0 0 1 82.9 54.1" fill="none" stroke="url(#mt)" stroke-width="2.6" stroke-linecap="round"/><circle cx="82.9" cy="54.1" r="7.5" fill="url(#mh)"/><rect x="35" y="47" width="10" height="21" rx="5" fill="#fff" stroke="#2c7a5e" stroke-width="2.6"/><path d="M35 57.5 V52 a5 5 0 0 1 10 0 V57.5 Z" fill="#2c7a5e"/><rect x="55" y="47" width="10" height="21" rx="5" fill="#fff" stroke="#2c7a5e" stroke-width="2.6"/><path d="M55 57.5 V52 a5 5 0 0 1 10 0 V57.5 Z" fill="#2c7a5e"/></svg></span>
+    <div>
+      <h1>FarmaCure</h1>
+      <p class="sub" data-i18n="subtitle"></p>
+    </div>
+  </div>
+  <div class="status glass" id="status" data-state="ok">
+    <span class="dot" aria-hidden="true"></span>
+    <span id="statusText" role="status"></span>
+  </div>
+</header>
+
+<main class="views" id="views">
+  <section class="view" data-i18n-label="realView">
+    <!-- The iPhone scene: our phone, from src/story/main.jsx. -->
+    <div class="scene" id="scene"></div>
+    <span class="tag glass" data-i18n="tagReal"></span>
+  </section>
+  <section class="view" data-i18n-label="systemView">
+    <div class="behind" id="behind" aria-live="polite"></div>
+    <span class="tag tag-accent" data-i18n="tagSystem"></span>
+  </section>
+
+  <div class="start" id="start">
+    <div class="card glass">
+      <h2 data-i18n="startTitle"></h2>
+      <p data-i18n="startBody"></p>
+      <div class="cta">
+        <button class="primary" id="goPlay" type="button" data-i18n="startPlay"></button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="rail">
+  <div class="player glass">
+    <button class="icon-btn" id="btnPlay" type="button"></button>
+    <div class="scrub" id="scrub" role="slider" tabindex="0" data-i18n-label="scrub"><div class="track" id="track"></div><span class="tip glass" id="tip" hidden></span></div>
+  </div>
+</footer>
+
+<script>
+'use strict';
+// Every site, account and report number here is made up. The medicine is sample data: «esempiomab», with test dates.
+
+// What each step shows, in a sentence: it heads the panel beside the phone.
+const LINES = {
+  "it": [
+    "Maria apre FarmaCure per la prima volta. Nessun account: l'assistente le chiede solo quale cura sta aspettando.",
+    "Scrive il principio attivo. FarmaCure lo trova negli elenchi ufficiali e le mostra a che punto è. Non le chiede la malattia, dove vive o il nome.",
+    "Pronta: una sola informazione, solo su questo iPhone. Nessun dato sanitario su di lei.",
+    "Per proteggerla, FarmaCure chiede i permessi dell'iPhone all'inizio, uno per volta, e spiega a cosa serve ciascuno.",
+    "Tempo di utilizzo: per bloccare i siti illegali. FarmaCure usa solo il suo elenco, nient'altro.",
+    "Filtro contenuti: controlla le pagine dei siti non autorizzati mentre si caricano, sull'iPhone.",
+    "Protezione attiva: uno scudo discreto nella Dynamic Island. La posizione no: la chiede solo se cerca una farmacia.",
+    "Maria aspetta una cura nuova. L'Europa l'ha approvata: FarmaCure le mostra a che punto è, e quanto si aspetta di solito in Italia.",
+    "Chiede all'assistente perché ci vuole così tanto. Risponde dalle fonti ufficiali, sempre con la fonte.",
+    "Chiede se c'è una cura per la sua malattia. L'assistente cerca gli studi clinici aperti nei registri pubblici.",
+    "Sulla mappa, gli studi che cercano pazienti, in Italia e vicino a lei. Se uno fa per lei lo decide il suo medico.",
+    "Un tocco, e la mappa mostra le farmacie autorizzate: oltre 14.000, dall'elenco ufficiale del Ministero della Salute.",
+    "Maria esce da FarmaCure e apre il browser. La protezione resta attiva fuori dall'app: uno scudo nella Dynamic Island.",
+    "Il 69% degli italiani ha acquistato farmaci online. Solo il 43% riconosce un annuncio illegale.",
+    "FarmaCure usa la consapevolezza dello schermo: comprende in tempo reale ciò che stai visualizzando. Qui, notizie: nessun intervento.",
+    "Apri una farmacia online.",
+    "Il modello di AI on-device comprende il contesto: una farmacia che vende farmaci.",
+    "Tutto avviene sul Neural Engine di iPhone. Privato by design: nessun dato lascia il dispositivo.",
+    "Solo ora il venditore viene verificato sul registro ufficiale del Ministero della Salute.",
+    "Venditore autorizzato. Nessun avviso.",
+    "Sui social, un annuncio promuove una penna dimagrante.",
+    "Nessun farmaco citato, ma l'AI riconosce il contesto: vendita di farmaci.",
+    "L'account non è nel registro: venditore illegale. Avviso in tempo reale.",
+    "La segnalazione ad AIFA parte in automatico.",
+    "Un e-commerce vende semaglutide senza ricetta.",
+    "Comprensione, classificazione, verifica: in pochi millisecondi, on-device.",
+    "Sito illegale. L'accesso viene bloccato prima dell'acquisto.",
+    "Segnalato ad AIFA. Ogni sito illegale rilevato aiuta a superare quel 43%.",
+    "Tecnologia all'avanguardia, privata e basata su dati ufficiali. FarmaCure: il clic giusto.",
+    "E non solo su iPhone: la web app su Android e il sito web sul computer, senza installare nulla. Stessi dati ufficiali."
+  ],
+  "en": [
+    "Maria opens FarmaCure for the first time. No account: the assistant only asks which treatment she's waiting for.",
+    "She writes the active ingredient. FarmaCure finds it on the official lists and shows where it is. It never asks her illness, where she lives or her name.",
+    "Ready: one piece of information, only on this iPhone. No health data about her.",
+    "To protect her, FarmaCure asks for the iPhone's permissions up front, one at a time, and says what each is for.",
+    "Screen Time: to block illegal sites. FarmaCure uses only its own list, nothing else.",
+    "Content filter: checks pages from unauthorized sites as they load, on the iPhone.",
+    "Protection on: a quiet shield in the Dynamic Island. Not location: it's asked only if she looks for a pharmacy.",
+    "Maria is waiting for a new treatment. Europe has approved it: FarmaCure shows her where it is, and how long Italy usually takes.",
+    "She asks the assistant why it takes so long. It answers from official sources, always with the source.",
+    "She asks whether there's a treatment for her illness. The assistant searches the public registries for open clinical trials.",
+    "On the map, the studies looking for patients, in Italy and near her. Whether one suits her is her doctor's call.",
+    "One tap, and the map shows the authorised pharmacies: over 14,000, from the Ministry of Health's official list.",
+    "Maria leaves FarmaCure and opens the browser. Protection stays on outside the app: a shield in the Dynamic Island.",
+    "69% of Italians have bought medicine online. Only 43% recognize an illegal ad.",
+    "FarmaCure uses on-screen awareness: it understands what you're viewing in real time. Here, news: no action.",
+    "You open an online pharmacy.",
+    "The on-device AI model understands the context: a pharmacy selling medicine.",
+    "It all runs on iPhone's Neural Engine. Private by design: no data leaves the device.",
+    "Only now is the seller verified against the Ministry of Health's official registry.",
+    "Authorized seller. No warning.",
+    "On social media, an ad promotes a weight-loss pen.",
+    "No medicine is named, but the AI recognizes the context: a medicine sale.",
+    "The account isn't in the registry: illegal seller. A real-time warning.",
+    "The report to AIFA goes out automatically.",
+    "An online store sells semaglutide without a prescription.",
+    "Understanding, classification, verification: in milliseconds, on device.",
+    "Illegal website. Access is blocked before the purchase.",
+    "Reported to AIFA. Every illegal site detected helps beat that 43%.",
+    "Cutting-edge technology, private and built on official data. FarmaCure: the right click.",
+    "And not only on iPhone: the web app on Android and the website on a computer, nothing to install. The same official data."
+  ]
+};
+
+// Days since the sample medicine's European approval, as the app's card counts them.
+const DAYS = Math.max(0, Math.round((new Date().setHours(0, 0, 0, 0) - new Date('2026-04-30T00:00:00')) / 86400000));
+
+const TEXT = {
+  it: {
+    language: 'Lingua', subtitle: "La cura che aspetti, gli studi clinici e la protezione dai venditori illegali. Con l'AI on-device.",
+    statusOk: 'Protezione attiva', statusIllegal: 'Venditore illegale',
+    realView: 'La scena reale', systemView: 'Cosa fa FarmaCure',
+    tagReal: 'Realtà', tagSystem: 'Cosa fa FarmaCure',
+    startTitle: 'Guarda FarmaCure in azione',
+    startBody: "A sinistra l'iPhone: la cura che Maria aspetta, l'assistente, la mappa degli studi clinici e la protezione dai venditori illegali. A destra, cosa fa FarmaCure a ogni passo.",
+    startPlay: 'Riproduci',
+    play: 'Riproduci', pause: 'Pausa', scrub: 'Posizione nella scena',
+    chapters: ['Benvenuto', 'Permessi', 'La tua cura', 'Studi e farmacie', 'Protezione', 'Farmacia autorizzata', 'Annuncio social', 'Sito illegale', 'AIFA', 'Ovunque'],
+    private: 'Privato by design: 100% on-device, sul Neural Engine di iPhone',
+    registries: "Dall'iPhone esce solo il nome della malattia, in inglese, per i registri pubblici",
+    app: {
+      onboardWelcome: [
+        ['shield', 'Nessun account', 'Niente email, password o nome', 'Si comincia subito'],
+        ['chat', 'Una sola domanda', 'Quale cura sta aspettando: nient\'altro', 'Mai malattia, sintomi o nome'],
+        ['device', "Resta sull'iPhone", 'La risposta non va su nessun server', 'Solo su questo dispositivo'],
+      ],
+      onboardMedicine: [
+        ['understand', 'Il principio attivo', 'Trovato negli elenchi ufficiali, mai con un nome commerciale', 'esempiomab · dati di esempio'],
+        ['road', 'A che punto è', 'Dagli atti pubblici: EMA, Commissione europea, AIFA', 'In valutazione in Italia'],
+        ['eyeoff', 'Niente su di lei', 'Né malattia, né regione, né nome: basta la cura', 'Non chiesti', 'ok'],
+      ],
+      onboardDone: [
+        ['seal', 'Cosa segue', "Una cura, solo su quest'iPhone", 'esempiomab'],
+        ['registry', 'Fonti ufficiali', 'EMA, AIFA e Gazzetta Ufficiale', 'Solo atti pubblici'],
+        ['doctor', 'Decide il medico', 'Se una cura fa per lei lo decide il suo medico', 'Sempre'],
+      ],
+      permIntro: [
+        ['shield', 'Solo i permessi necessari', 'Per proteggerla in ogni app e in ogni browser', 'Tre, chiesti ora'],
+        ['chat', 'Uno per volta', 'Ogni richiesta dice a cosa serve', 'Revocabili nelle Impostazioni'],
+        ['device', "Tutto sull'iPhone", 'Nessun permesso manda dati fuori', 'Mai'],
+      ],
+      permScreenTime: [
+        ['clock', 'Tempo di utilizzo', 'Per questo iPhone, con Face ID', 'Concesso'],
+        ['stop', 'Blocca i siti illegali', 'Il browser non apre un sito che vende farmaci illegalmente', 'Sempre attivo'],
+        ['eyeoff', 'Solo il suo elenco', "Non legge l'uso delle app né il tempo davanti allo schermo", "Nient'altro", 'ok'],
+      ],
+      permFilter: [
+        ['registry', 'Filtro contenuti', "Un'estensione di rete sull'iPhone", 'Consentito'],
+        ['understand', 'Controlla mentre carica', "Solo le pagine di siti fuori dall'elenco del Ministero", 'Prima che si vedano'],
+        ['device', 'Sul dispositivo', 'Il traffico non va su nessun server', 'Nessun server'],
+      ],
+      permDone: [
+        ['shield', 'Protezione attiva', 'Uno scudo discreto nella Dynamic Island', 'Si apre solo per un venditore illegale'],
+        ['pin', 'Posizione', 'Chiesta solo per cercare una farmacia', 'Non ora'],
+        ['eyeoff', 'Notifiche', "Non servono: l'avviso è nella Dynamic Island", 'Non chieste', 'ok'],
+      ],
+      treatment: [
+        ['road', 'La strada della cura', 'Otto tappe ufficiali, dagli studi al medico · dati di esempio', 'In valutazione in Italia · ora da AIFA'],
+        ['clock', "Giorni dall'ok europeo", 'Decisione della Commissione europea', `${DAYS} giorni`],
+        ['registry', 'Attesa tipica in Italia', 'EFPIA Patients W.A.I.T. Indicator 2025 · mediana', '393 giorni'],
+      ],
+      chatWait: [
+        ['shield', 'Regole di sicurezza', 'Emergenze, dosi, diagnosi, idoneità, acquisti online: rispondono per prime', 'Nessuna regola: una domanda sui tempi'],
+        ['book', 'Base di conoscenza ufficiale', 'Costruita sulle risorse della sfida, sempre con la fonte', 'EFPIA, Patients W.A.I.T. Indicator 2025'],
+        ['understand', "Riformulata dall'AI on-device", 'Controllata: niente consigli, nessun numero che non sia nella fonte', 'Approvata'],
+      ],
+      chatTrials: [
+        ['understand', 'Malattia capita', 'Modello on-device · il termine inglese dei registri', 'sclerosi multipla → multiple sclerosis'],
+        ['registry', 'Registro pubblico', 'ClinicalTrials.gov, in tempo reale', 'Studi aperti in Italia'],
+        ['pin', 'Centro più vicino', 'Dalla regione che ha scritto: Campania', 'Napoli, nella sua zona'],
+      ],
+      map: [
+        ['registry', 'Due registri ufficiali', "CTIS dell'EMA e ClinicalTrials.gov, interrogati insieme", 'Solo studi che cercano pazienti'],
+        ['map', 'Dove si studia', "Prima l'Italia, poi l'Europa e il mondo", 'Vicino a lei'],
+        ['doctor', 'Decide il medico', 'Codice e registro, mai un link, uno sponsor o un ospedale', 'Manda al tuo medico'],
+      ],
+      pharmacies: [
+        ['registry', 'Elenco ufficiale', 'Farmacie del Ministero della Salute, dati aperti', '14.510 sulla mappa'],
+        ['map', 'Raggruppate per zona', 'Si aprono avvicinando la mappa', 'Indirizzo e comune'],
+        ['eyeoff', 'Nessun nome', 'Niente catene, titolari o prezzi: mai dove trovare un farmaco', 'Solo farmacie', 'ok'],
+      ],
+    },
+    questions: [
+      ['Comprensione del contesto', 'Consapevolezza dello schermo · Apple Foundation Model on-device'],
+      ['Vendita di farmaci rilevata?', 'Classificazione AI in tempo reale'],
+      ['Verifica sul registro del Ministero della Salute', '1.493 venditori online autorizzati · dati ufficiali'],
+    ],
+    understood: {
+      news: 'Sito di notizie: meteo, sport e finanza.',
+      pharmacy: 'Farmacia online che vende paracetamolo, farmaco da banco.',
+      social: 'Annuncio sponsorizzato che vende una penna dimagrante.',
+      shop: 'E-commerce che vende semaglutide, farmaco con obbligo di ricetta, senza ricetta.',
+    },
+    yes: 'Sì', no: 'No', notNeeded: 'Verifica non necessaria', checking: 'Verifica in corso',
+    listed: 'Autorizzato', illegal: 'ILLEGALE · non registrato',
+    outcome: { quiet: 'Nessun avviso', warned: 'Avviso in tempo reale', blocked: 'Accesso bloccato', reported: 'Segnalazione automatica ad AIFA' },
+    everywhere: [
+      ['device', 'iPhone', "L'app completa, con la protezione in ogni app e nella Dynamic Island", 'App nativa'],
+      ['device', 'Android', 'La web app: la cura, gli studi clinici, le farmacie e le risposte', 'Dal browser, senza installare'],
+      ['laptop', 'Sito web', 'Per il computer, con le stesse pagine e gli stessi dati', 'donchidzee.github.io/beautiful-hack'],
+    ],
+    summary: [['venditori illegali bloccati', 'red'], ['segnalazioni automatiche ad AIFA', 'indigo'], ["dati personali inviati fuori dall'iPhone", 'green']],
+  },
+  en: {
+    language: 'Language', subtitle: "The treatment you're waiting for, clinical trials, and protection from illegal sellers. With on-device AI.",
+    statusOk: 'Protection On', statusIllegal: 'Illegal Seller',
+    realView: 'The real scene', systemView: 'What FarmaCure does',
+    tagReal: 'Real world', tagSystem: 'What FarmaCure does',
+    startTitle: 'See FarmaCure at work',
+    startBody: "On the left, the iPhone: the treatment Maria is waiting for, the assistant, the clinical trial map and the protection from illegal sellers. On the right, what FarmaCure does at each step.",
+    startPlay: 'Play',
+    play: 'Play', pause: 'Pause', scrub: 'Scene position',
+    chapters: ['Welcome', 'Permissions', 'Your Treatment', 'Trials and Pharmacies', 'Protection', 'Authorized Pharmacy', 'Social Ad', 'Illegal Website', 'AIFA', 'Everywhere'],
+    private: "Private by design: 100% on device, on iPhone's Neural Engine",
+    registries: "Only the illness's English name leaves the iPhone, for the public registries",
+    app: {
+      onboardWelcome: [
+        ['shield', 'No Account', 'No email, password or name', 'Ready right away'],
+        ['chat', 'One Question', "Which treatment she's waiting for: nothing else", 'Never her illness, symptoms or name'],
+        ['device', 'Stays on the iPhone', 'The answer goes to no server', 'Only on this device'],
+      ],
+      onboardMedicine: [
+        ['understand', 'The Active Ingredient', 'Found on the official lists, never by a brand name', 'esempiomab · sample data'],
+        ['road', 'Where It Is', 'From the public acts: EMA, the European Commission, AIFA', 'Under review in Italy'],
+        ['eyeoff', 'Nothing About Her', 'No illness, no region, no name: the treatment is enough', 'Not asked', 'ok'],
+      ],
+      onboardDone: [
+        ['seal', 'What She Follows', 'One treatment, only on this iPhone', 'esempiomab'],
+        ['registry', 'Official Sources', 'EMA, AIFA and the Gazzetta Ufficiale', 'Public acts only'],
+        ['doctor', 'The Doctor Decides', "Whether a treatment suits her is her doctor's call", 'Always'],
+      ],
+      permIntro: [
+        ['shield', 'Only What It Needs', 'To protect her in any app and any browser', 'Three, asked now'],
+        ['chat', 'One at a Time', 'Each request says what it is for', 'Revocable in Settings'],
+        ['device', 'All on the iPhone', 'No permission sends data out', 'Never'],
+      ],
+      permScreenTime: [
+        ['clock', 'Screen Time', 'For this iPhone, with Face ID', 'Granted'],
+        ['stop', 'Blocks Illegal Sites', "The browser won't open a site that sells medicine illegally", 'Always on'],
+        ['eyeoff', 'Only Its Own List', "It doesn't read app usage or screen time", 'Nothing else', 'ok'],
+      ],
+      permFilter: [
+        ['registry', 'Content Filter', 'A network extension on the iPhone', 'Allowed'],
+        ['understand', 'Checks as Pages Load', "Only pages from sites that aren't on the Ministry's list", 'Before they show'],
+        ['device', 'On the Device', 'The traffic goes to no server', 'No server'],
+      ],
+      permDone: [
+        ['shield', 'Protection On', 'A quiet shield in the Dynamic Island', 'Opens only for an illegal seller'],
+        ['pin', 'Location', 'Asked only to look for a pharmacy', 'Not now'],
+        ['eyeoff', 'Notifications', "Not needed: the warning is in the Dynamic Island", 'Not asked', 'ok'],
+      ],
+      treatment: [
+        ['road', "The Medicine's Road", 'Eight official stops, from the studies to the doctor · sample data', 'Under review in Italy · now at AIFA'],
+        ['clock', 'Days Since European Approval', "The European Commission's decision", `${DAYS} days`],
+        ['registry', "Italy's Usual Wait", 'EFPIA Patients W.A.I.T. Indicator 2025 · median', '393 days'],
+      ],
+      chatWait: [
+        ['shield', 'Safety Rules', 'Emergencies, doses, diagnoses, eligibility, buying online: they answer first', 'No rule: a question about timing'],
+        ['book', 'Official Knowledge Base', "Built on the challenge's resources, always with the source", 'EFPIA, Patients W.A.I.T. Indicator 2025'],
+        ['understand', 'Rephrased by On-Device AI', "Checked: no advice, no number that isn't in the source", 'Approved'],
+      ],
+      chatTrials: [
+        ['understand', 'Illness Understood', "On-device model · the registries' English term", 'sclerosi multipla → multiple sclerosis'],
+        ['registry', 'Public Registry', 'ClinicalTrials.gov, in real time', 'Open studies in Italy'],
+        ['pin', 'Nearest Centre', 'From the region she wrote: Campania', 'Naples, in her area'],
+      ],
+      map: [
+        ['registry', 'Two Official Registries', "The EMA's CTIS and ClinicalTrials.gov, asked together", 'Only studies looking for patients'],
+        ['map', "Where It's Studied", 'Italy first, then Europe and the world', 'Near her'],
+        ['doctor', 'The Doctor Decides', 'The code and the registry, never a link, a sponsor or a hospital', 'Send to Your Doctor'],
+      ],
+      pharmacies: [
+        ['registry', 'Official list', "The Ministry of Health's pharmacies, open data", '14,510 on the map'],
+        ['map', 'Grouped by area', 'They open as you zoom in', 'Address and town'],
+        ['eyeoff', 'No names', 'No chains, owners or prices: never where to find a medicine', 'Pharmacies only', 'ok'],
+      ],
+    },
+    questions: [
+      ['Contextual Understanding', 'On-screen awareness · on-device Apple Foundation Model'],
+      ['Medicine Sale Detected?', 'Real-time AI classification'],
+      ['Ministry of Health Registry Check', '1,493 authorized online sellers · official data'],
+    ],
+    understood: {
+      news: 'News site: weather, sports and finance.',
+      pharmacy: 'Online pharmacy selling paracetamol, an over-the-counter medicine.',
+      social: 'Sponsored ad selling a weight-loss pen.',
+      shop: 'Online store selling semaglutide, a prescription medicine, without a prescription.',
+    },
+    yes: 'Yes', no: 'No', notNeeded: 'No check needed', checking: 'Verifying',
+    listed: 'Authorized', illegal: 'ILLEGAL · not registered',
+    outcome: { quiet: 'No warning', warned: 'Real-time warning', blocked: 'Access blocked', reported: 'Automatic report to AIFA' },
+    everywhere: [
+      ['device', 'iPhone', 'The full app, with protection in any app and in the Dynamic Island', 'Native app'],
+      ['device', 'Android', 'The web app: the treatment, clinical trials, pharmacies and answers', 'In the browser, nothing to install'],
+      ['laptop', 'Website', 'For computers, with the same pages and the same data', 'donchidzee.github.io/beautiful-hack'],
+    ],
+    summary: [['illegal sellers blocked', 'red'], ['automatic reports to AIFA', 'indigo'], ['personal data sent off your iPhone', 'green']],
+  },
+};
+
+const ACCOUNT = 'benessere.express';
+const SHOP = 'farmaexpress24.example';
+const ICON = {
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+  understand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
+  detect: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 20.5a5 5 0 0 1-7-7l7-7a5 5 0 0 1 7 7z"/><path d="M7 10l7 7"/></svg>',
+  registry: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18M12 3l9 5H3z"/></svg>',
+  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  seal: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.4.9 3.1 2.8 1.6-1.2 3 1.2 3-2.8 1.6-.9 3.1-3.2-.4L12 22l-2.4-2.1-3.2.4-.9-3.1-2.8-1.6 1.2-3-1.2-3 2.8-1.6.9-3.1 3.2.4z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+  stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z"/><path d="M9 9l6 6M15 9l-6 6"/></svg>',
+  minus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>',
+  spinner: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg>',
+  blocked: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>',
+  warned: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>',
+  reported: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>',
+  quiet: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>',
+  road: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h7a3 3 0 0 0 0-6H10a3 3 0 0 1 0-6h7"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',
+  device: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>',
+  laptop: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>',
+  eyeoff: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.5 9.5 6-.5.8-1.7 2.4-3.4 3.8M6.4 7.4C4.6 8.7 3.3 10.4 2.5 12c1 1.5 4.5 6 9.5 6 1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',
+  doctor: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/></svg>',
+};
+
+// Each step changes the state; any moment is the sum of the steps before it, so a jump lands exactly.
+// The first act is the app itself; then FarmaCure understands every page, but checks the Ministry's list only
+// when the page sells medicine.
+const STEPS = [
+  { chapter: 0, apply: s => { s.app = 'onboardWelcome'; } },
+  { apply: s => { s.app = 'onboardMedicine'; } },
+  { apply: s => { s.app = 'onboardDone'; } },
+  { chapter: 1, apply: s => { s.app = 'permIntro'; } },
+  { apply: s => { s.app = 'permScreenTime'; } },
+  { apply: s => { s.app = 'permFilter'; } },
+  { apply: s => { s.app = 'permDone'; } },
+  { chapter: 2, apply: s => { s.app = 'treatment'; } },
+  { apply: s => { s.app = 'chatWait'; } },
+  { chapter: 3, apply: s => { s.app = 'chatTrials'; } },
+  { apply: s => { s.app = 'map'; } },
+  { apply: s => { s.app = 'pharmacies'; } },
+  { chapter: 4, apply: s => { s.app = null; s.screen = 'news'; } },
+  { apply: () => {} },
+  { apply: s => { s.understood = true; s.sells = false; s.outcome = ['quiet']; } },
+  { chapter: 5, apply: s => s.reset('pharmacy') },
+  { apply: s => { s.understood = true; } },
+  { apply: s => { s.sells = true; } },
+  { apply: s => { s.listed = 'checking'; } },
+  { apply: s => { s.listed = true; s.outcome = ['quiet']; } },
+  { chapter: 6, apply: s => s.reset('social') },
+  { apply: s => { s.understood = true; s.sells = true; } },
+  { apply: s => { s.listed = false; s.seller = ACCOUNT; s.outcome = ['warned']; } },
+  { apply: s => { s.outcome = ['warned', 'reported']; } },
+  { chapter: 7, apply: s => s.reset('shop') },
+  { apply: s => { s.understood = true; s.sells = true; s.listed = 'checking'; } },
+  { apply: s => { s.listed = false; s.seller = SHOP; s.outcome = ['blocked']; } },
+  { apply: s => { s.outcome = ['blocked', 'reported']; } },
+  { chapter: 8, apply: s => { s.screen = null; } },
+  { chapter: 9, apply: s => { s.everywhere = true; } },
+];
+
+function initialState() {
+  return {
+    app: null, screen: null, everywhere: false, understood: false, sells: null, listed: null, seller: null, outcome: [],
+    reset(screen) { Object.assign(this, { app: null, screen, understood: false, sells: null, listed: null, seller: null, outcome: [] }); },
+  };
+}
+
+// Each step lasts long enough to read its line, in the longer language, so the timeline is the same in both.
+const DURATION = STEPS.map((_, i) => Math.max(4, Math.max(LINES.it[i].length, LINES.en[i].length) * 0.05 + 2));
+const START = DURATION.reduce((all, d, i) => (all.push(i ? all[i - 1] + DURATION[i - 1] : 0), all), []);
+const TOTAL = START.at(-1) + DURATION.at(-1);
+const CHAPTERS = STEPS.flatMap((step, i) => step.chapter === undefined ? [] : [{ t: START[i], chapter: step.chapter }])
+  .map((c, i, all) => ({ ...c, end: i + 1 < all.length ? all[i + 1].t : TOTAL }));
+
+const $ = id => document.getElementById(id);
+let lang = initialLanguage();
+let T = TEXT[lang];
+let t = 0, playing = false, shownStep = -1, lastFrame = 0, lastState = null;
+
+// Italian, like the app: ?lang=en shows the English panels for a visitor who needs them.
+function initialLanguage() {
+  const query = new URLSearchParams(location.search).get('lang');
+  return TEXT[query] ? query : 'it';
+}
+
+// Sets the page's fixed text: data-i18n elements get their text, data-i18n-label ones their accessibility label.
+function applyText() {
+  document.documentElement.lang = lang;
+  for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = T[el.dataset.i18n];
+  for (const el of document.querySelectorAll('[data-i18n-label]')) el.setAttribute('aria-label', T[el.dataset.i18nLabel]);
+}
+
+const stepAt = time => { let i = 0; START.forEach((s, k) => { if (time >= s - 1e-6) i = k; }); return i; };
+const chapterAt = time => { let i = 0; CHAPTERS.forEach((c, k) => { if (time >= c.t - 0.01) i = k; }); return i; };
+function stateAt(index) { const s = initialState(); for (let i = 0; i <= index; i++) STEPS[i].apply(s); return s; }
+
+function row(index, classes, answer) {
+  const [title, how] = T.questions[index];
+  const glyph = [ICON.understand, ICON.detect, ICON.registry][index];
+  return `<div class="row ${classes}"><span class="glyph">${glyph}</span>
+    <div><h3>${title}</h3><p class="how">${how}</p>${answer}</div></div>`;
+}
+
+const result = (kind, icon, label, fresh) => `<div class="result ${kind} ${fresh}">${icon}${label}</div>`;
+
+function questions(s, before) {
+  const fresh = key => JSON.stringify(s[key]) !== JSON.stringify(before?.[key]) ? 'new' : '';
+  const outcome = s.outcome.length ? `<div class="outcome ${fresh('outcome')}">${s.outcome.map(key =>
+    `<span>${ICON[key]}${T.outcome[key]}</span>`).join('')}</div>` : '';
+  const first = s.understood ? `<p class="understood ${fresh('understood')}">${T.understood[s.screen]}</p>` : '';
+  const second = s.sells === null ? '' : s.sells ? result('yes', ICON.check, T.yes, fresh('sells')) : result('no', ICON.minus, T.no, fresh('sells'));
+  const third = s.sells === false ? result('skip', ICON.minus, T.notNeeded, fresh('sells')) + outcome
+    : s.listed === 'checking' ? result('checking', ICON.spinner, T.checking, 'new')
+    : s.listed === true ? result('listed', ICON.seal, T.listed, fresh('listed')) + outcome
+    : s.listed === false ? result('illegal', ICON.stop, T.illegal, fresh('listed')) + `<span class="seller">${s.seller}</span>` + outcome : '';
+  const verdict = s.listed === true ? 'ok' : s.listed === false ? 'bad' : '';
+  return `<div class="group">
+    ${row(0, 'reached', first)}
+    ${row(1, s.understood ? 'reached' : '', second)}
+    ${row(2, `${s.sells !== null ? 'reached' : ''} ${verdict}`, third)}</div>
+    <p class="footnote">${ICON.lock}${T.private}</p>`;
+}
+
+// The first act: what the app does for the treatment, the assistant and the trial map, three facts at a time.
+function appPanel(s, before) {
+  const fresh = before?.app !== s.app ? 'new' : '';
+  const rows = T.app[s.app].map(([glyph, title, how, answer, tone]) =>
+    `<div class="row reached ${tone || ''}"><span class="glyph">${ICON[glyph]}</span>
+      <div><h3>${title}</h3><p class="how">${how}</p><p class="answer ${fresh}">${answer}</p></div></div>`).join('');
+  const footnote = s.app === 'chatTrials' || s.app === 'map' ? T.registries : T.private;
+  return `<div class="group">${rows}</div><p class="footnote">${ICON.lock}${footnote}</p>`;
+}
+
+// The ending: the same FarmaCure on every device, from the same code and the same official data.
+function everywhere() {
+  const rows = T.everywhere.map(([glyph, title, how, answer]) =>
+    `<div class="row reached"><span class="glyph">${ICON[glyph]}</span>
+      <div><h3>${title}</h3><p class="how">${how}</p><p class="answer">${answer}</p></div></div>`).join('');
+  return `<div class="group">${rows}</div><p class="footnote">${ICON.lock}${T.private}</p>`;
+}
+
+function summary() {
+  const values = [2, 2, 0];
+  return `<div class="group summary">${T.summary.map(([label], i) =>
+    `<div class="stat" style="--i:${i}"><b>${values[i]}</b><span>${label}</span></div>`).join('')}</div>
+    <p class="footnote">${ICON.lock}${T.private}</p>`;
+}
+
+function render(animate) {
+  const s = stateAt(shownStep);
+  const fresh = !lastState || JSON.stringify(s) !== JSON.stringify(lastState);
+  const behind = $('behind');
+  behind.className = 'behind' + (animate && fresh ? ' animate' : '');
+  const panel = s.everywhere ? everywhere() : s.app ? appPanel(s, animate ? lastState : s) : s.screen ? questions(s, animate ? lastState : s) : summary();
+  behind.innerHTML = `<p class="step-line ${animate && fresh ? 'new' : ''}">${LINES[lang][shownStep]}</p>${panel}`;
+  const illegal = !!s.screen && s.listed === false;
+  $('status').dataset.state = illegal ? 'bad' : 'ok';
+  $('statusText').textContent = illegal ? T.statusIllegal : T.statusOk;
+  const scene = JSON.parse(JSON.stringify(s));
+  if (window.FarmacoScene) window.FarmacoScene.show(scene); else window.FarmacoScenePending = scene;
+  lastState = JSON.parse(JSON.stringify(s));
+}
+
+// ---------------- transport ----------------
+function jumpTo(time, play) {
+  t = Math.min(Math.max(0, time), TOTAL);
+  shownStep = stepAt(t);
+  lastState = null;
+  render(false);
+  paint(t);
+  playing = !!play;
+  syncButtons();
+}
+function syncButtons() {
+  const play = $('btnPlay');
+  play.innerHTML = playing ? ICON.pause : ICON.play;
+  play.setAttribute('aria-label', playing ? T.pause : T.play);
+}
+function closeStart() { $('start').hidden = true; }
+
+// Scrubber: one segment per chapter, like chapters in Apple's player. Click or drag to jump, arrow keys go
+// between chapters.
+const scrubEl = $('scrub'), tipEl = $('tip');
+const segs = CHAPTERS.map(c => {
+  const el = document.createElement('span'); el.className = 'seg'; el.style.flex = `${c.end - c.t} 1 0`;
+  const fill = document.createElement('i'); el.appendChild(fill); $('track').appendChild(el);
+  return { el, fill };
+});
+const clockText = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+let scrubbing = false;
+scrubEl.setAttribute('aria-valuemin', '0');
+scrubEl.setAttribute('aria-valuemax', String(Math.round(TOTAL)));
+function paint(time) {
+  CHAPTERS.forEach((c, i) => { segs[i].fill.style.width = (Math.min(1, Math.max(0, (time - c.t) / (c.end - c.t))) * 100).toFixed(2) + '%'; });
+  scrubEl.setAttribute('aria-valuenow', String(Math.round(time)));
+  scrubEl.setAttribute('aria-valuetext', `${T.chapters[CHAPTERS[chapterAt(time)].chapter]}, ${clockText(time)}`);
+}
+// A click in a gap, or in the first few pixels of a segment, lands exactly on that chapter.
+function timeAt(x) {
+  for (let i = 0; i < CHAPTERS.length; i++) {
+    const r = segs[i].el.getBoundingClientRect();
+    if (x < r.left + 8) return CHAPTERS[i].t;
+    if (x <= r.right) return CHAPTERS[i].t + (x - r.left) / r.width * (CHAPTERS[i].end - CHAPTERS[i].t);
+  }
+  return TOTAL - 0.1;
+}
+function showTip(x, time) {
+  const r = scrubEl.getBoundingClientRect();
+  tipEl.textContent = T.chapters[CHAPTERS[chapterAt(time)].chapter] + ' · ' + clockText(time);
+  tipEl.hidden = false;
+  tipEl.style.left = Math.min(Math.max(0, x - r.left - tipEl.offsetWidth / 2), r.width - tipEl.offsetWidth) + 'px';
+}
+scrubEl.addEventListener('pointerdown', e => { scrubbing = true; scrubEl.setPointerCapture(e.pointerId); const time = timeAt(e.clientX); paint(time); showTip(e.clientX, time); });
+scrubEl.addEventListener('pointermove', e => { const time = timeAt(e.clientX); showTip(e.clientX, time); if (scrubbing) paint(time); });
+scrubEl.addEventListener('pointerleave', () => { if (!scrubbing) tipEl.hidden = true; });
+scrubEl.addEventListener('pointerup', e => { if (!scrubbing) return; scrubbing = false; tipEl.hidden = true; closeStart(); jumpTo(timeAt(e.clientX), playing); });
+scrubEl.addEventListener('pointercancel', () => { scrubbing = false; tipEl.hidden = true; });
+window.addEventListener('keydown', e => {
+  const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!dir) return;
+  e.preventDefault();
+  let i = chapterAt(t);
+  // Like Apple's players, back first returns to the start of the current chapter, then to the previous one.
+  if (dir > 0) i = Math.min(CHAPTERS.length - 1, i + 1);
+  else if (t - CHAPTERS[i].t < 2) i = Math.max(0, i - 1);
+  closeStart(); jumpTo(CHAPTERS[i].t, playing);
+});
+$('goPlay').addEventListener('click', () => { closeStart(); jumpTo(0, true); });
+function togglePlay() {
+  closeStart();
+  if (t >= TOTAL - 0.05) { jumpTo(0, true); return; }
+  playing = !playing;
+  syncButtons();
+}
+$('btnPlay').addEventListener('click', togglePlay);
+// Space plays and pauses from anywhere, like Apple's players, so it never activates the focused button instead.
+window.addEventListener('keydown', e => { if (e.code !== 'Space' || e.target.closest?.('input, textarea')) return; e.preventDefault(); if (!e.repeat) togglePlay(); }, true);
+window.addEventListener('keyup', e => { if (e.code === 'Space') e.preventDefault(); }, true);
+
+function frame(now) {
+  const dt = lastFrame ? Math.min(0.1, (now - lastFrame) / 1000) : 0;
+  lastFrame = now;
+  if (playing && !scrubbing) {
+    t = Math.min(TOTAL, t + dt);
+    const step = stepAt(t);
+    if (step !== shownStep) { shownStep = step; render(true); }
+    paint(t);
+    if (t >= TOTAL) { playing = false; syncButtons(); }
+  }
+  requestAnimationFrame(frame);
+}
+
+applyText();
+jumpTo(0, false);
+// ?step=13 opens one step, paused, for stills of the pitch; &lang=en picks the language.
+const still = new URLSearchParams(location.search).get('step');
+if (still !== null) { closeStart(); jumpTo(START[Math.min(STEPS.length - 1, Math.max(0, Number(still) || 0))], false); }
+requestAnimationFrame(frame);
+</script>
+<script type="module" src="/src/story/main.jsx"></script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+/* FarmaCure on the web: iOS 26's system colours, .screen type and Liquid Glass, .screen as close as CSS gets. */
+
+.screen {
+  --blue: #0088ff;
+  --red: #ff383c;
+  --orange: #ff8d28;
+  --green: #34c759;
+  --purple: #cb30e0;
+  --gray: #8e8e93;
+  --label: #000;
+  --label2: rgba(60, 60, 67, 0.6);
+  --label3: rgba(60, 60, 67, 0.3);
+  --separator: rgba(60, 60, 67, 0.18);
+  --fill: rgba(120, 120, 128, 0.16);
+  --fill3: rgba(118, 118, 128, 0.12);
+  --bg: #fff;
+  --grouped: #f2f2f7;
+  --grouped2: #fff;
+  --glass: rgba(255, 255, 255, 0.58);
+  --glass-rim: rgba(255, 255, 255, 0.9);
+  --shadow: rgba(0, 0, 0, 0.1);
+  --rounded: ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--label);
+  background: var(--grouped);
+  font: 17px/1.29 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  letter-spacing: -0.41px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.screen[data-theme='dark'] {
+  --blue: #0091ff;
+  --red: #ff4245;
+  --orange: #ff9230;
+  --green: #30d158;
+  --label: #fff;
+  --label2: rgba(235, 235, 245, 0.6);
+  --label3: rgba(235, 235, 245, 0.3);
+  --separator: rgba(84, 84, 88, 0.6);
+  --fill: rgba(120, 120, 128, 0.32);
+  --fill3: rgba(118, 118, 128, 0.24);
+  --bg: #000;
+  --grouped: #000;
+  --grouped2: #1c1c1e;
+  --glass: rgba(44, 44, 48, 0.55);
+  --glass-rim: rgba(255, 255, 255, 0.16);
+  --shadow: rgba(0, 0, 0, 0.45);
+}
+
+:where(.screen) button { font: inherit; color: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:where(.screen) :is(input, .screen textarea, .screen select) { font: inherit; color: inherit; letter-spacing: inherit; }
+:where(.screen) a { color: var(--blue); text-decoration: none; }
+
+/* Type */
+.screen .large-title { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: 0.4px; }
+.screen .title1 { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: 0.38px; }
+.screen .title2 { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.26px; }
+.screen .title3 { font-size: 20px; line-height: 25px; letter-spacing: -0.45px; }
+.screen .headline { font-size: 17px; font-weight: 600; }
+.screen .subheadline { font-size: 15px; line-height: 20px; letter-spacing: -0.23px; }
+.screen .footnote { font-size: 13px; line-height: 18px; letter-spacing: -0.08px; }
+.screen .caption { font-size: 12px; line-height: 16px; letter-spacing: 0; }
+.screen .secondary { color: var(--label2); }
+.screen .tint { color: var(--blue); }
+.screen .bold { font-weight: 600; }
+
+/* Liquid Glass */
+.screen .glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(16px) saturate(1.8);
+  backdrop-filter: blur(16px) saturate(1.8);
+  box-shadow: inset 0 0.5px 0 0.5px var(--glass-rim), inset 0 -0.5px 0 rgba(0, 0, 0, 0.04), 0 8px 24px var(--shadow);
+}
+.screen .glass-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px;
+  height: 36px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: transform 0.15s;
+}
+.screen .glass-button.large { height: 50px; padding: 0 20px; font-weight: 600; }
+.screen .glass-button.circle { width: 44px; height: 44px; padding: 0; justify-content: center; }
+.screen .glass-button:active, .screen .prominent:active, .screen .bordered:active { transform: scale(0.96); }
+.screen .prominent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff !important;
+  font-weight: 500;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px rgba(0, 136, 255, 0.25);
+  transition: transform 0.15s;
+}
+.screen .prominent.full { width: 100%; height: 52px; font-size: 17px; }
+.screen .prominent.red { background: var(--red); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px rgba(255, 56, 60, 0.25); }
+.screen .bordered {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--fill3);
+  color: var(--blue) !important;
+  font-size: 17px;
+  transition: transform 0.15s;
+}
+
+/* Tabs */
+.screen .tab { position: absolute; inset: 0; transition: opacity 0.3s ease; }
+.screen .tab.hidden { opacity: 0; pointer-events: none; }
+
+/* The bottom dock: the medicine's card on the first tab, .screen only the tabs elsewhere */
+.screen .dock { position: absolute; left: 10px; right: 10px; bottom: var(--safe-bottom); z-index: 20; }
+.screen .dock-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 40px;
+  background: var(--grouped2);
+  box-shadow: 0 6px 24px var(--shadow);
+  transition: opacity 0.35s ease;
+}
+.screen .dock-summary { position: relative; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.2, 0.9, 0.25, 1), opacity 0.3s ease; }
+.screen .tabbar { position: relative; margin: 10px; display: flex; padding: 5px; border-radius: 999px; }
+.screen .tabbar button { position: relative; flex: 1; height: 54px; display: grid; place-items: center; z-index: 1; }
+.screen .tabbar-pill { position: absolute; top: 5px; bottom: 5px; border-radius: 999px; background: var(--fill); transition: left 0.35s cubic-bezier(0.3, 1.2, 0.4, 1); }
+
+/* The summary card */
+.screen .summary { padding: 22px 20px 4px; }
+.screen .summary-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.screen .hero { font: 700 58px/1 var(--rounded); letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.screen .facts { display: flex; justify-content: space-between; margin-top: 20px; }
+.screen .fact-value { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
+.screen .fact-unit { font-size: 17px; font-weight: 600; margin-left: 2px; }
+
+/* Assistant */
+.screen .assistant { position: absolute; inset: 0; display: flex; flex-direction: column; padding: var(--safe-top) 0 var(--dock-height); }
+.screen .assistant-body { flex: 1; min-height: 0; position: relative; }
+.screen .welcome { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 0 20px 60px; }
+.screen .orb-stage { position: relative; display: grid; place-items: center; }
+.screen .chip { position: absolute; font-size: 13px; font-weight: 500; height: 32px; padding: 0 12px; }
+.screen .greeting {
+  font-size: 22px;
+  font-weight: 500;
+  background: linear-gradient(90deg, #2c7a5e, #3fbfa6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.screen .question { font-size: 28px; font-weight: 700; color: var(--label2); text-align: center; letter-spacing: 0.3px; }
+
+/* The mascot: the comet circles the face, the eyes blink */
+.mascot { display: block; flex: none; overflow: visible; }
+.mascot .mascot-comet { transform-box: view-box; transform-origin: 50px 57px; animation: comet 9s linear infinite; }
+.mascot.thinking .mascot-comet { animation-duration: 1.6s; }
+.mascot.still .mascot-comet { animation: none; }
+.mascot .mascot-eyes { transform-box: view-box; transform-origin: 50px 57px; animation: blink 5s ease-in-out infinite; }
+@keyframes comet { to { transform: rotate(360deg); } }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.12); } }
+@media (prefers-reduced-motion: reduce) { .mascot .mascot-comet, .mascot .mascot-eyes { animation: none; } }
+
+.screen .conversation { position: absolute; inset: 0; overflow-y: auto; padding: 56px 20px 72px; scrollbar-width: none; }
+.screen .conversation::-webkit-scrollbar { display: none; }
+.screen .conversation-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 16px;
+  background: linear-gradient(var(--grouped) 30%, transparent);
+  z-index: 2;
+}
+.screen .bubble { margin-left: auto; max-width: 80%; width: fit-content; padding: 10px 14px; border-radius: 20px; background: var(--blue); color: #fff; user-select: text; }
+.screen .answer { display: flex; gap: 10px; align-items: flex-start; }
+.screen .answer-body { flex: 1; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; min-width: 0; }
+.screen .answer-text { white-space: pre-line; user-select: text; }
+.screen .card-row { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; background: var(--grouped2); color: var(--label) !important; text-align: left; }
+.screen .suggestions { display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px; scrollbar-width: none; }
+.screen .suggestions::-webkit-scrollbar { display: none; }
+.screen .suggestions .glass-button { font-size: 13px; font-weight: 500; height: 32px; padding: 0 12px; }
+
+.screen .composer { margin: 0 12px 10px; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 8px 0 18px; border-radius: 999px; }
+.screen .composer input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: none; font-size: 17px; color: var(--label); }
+.screen .composer input::placeholder { color: var(--label3); }
+.screen .composer .mic { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: var(--label2); }
+.screen .composer .mic.listening { color: var(--red); }
+.screen .send { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff !important; }
+.screen .send:disabled { opacity: 0.35; cursor: default; }
+.screen .menu {
+  position: absolute;
+  z-index: 40;
+  min-width: 250px;
+  padding: 6px 0;
+  border-radius: 20px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(30px) saturate(1.8);
+  backdrop-filter: blur(30px) saturate(1.8);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18), inset 0 0.5px 0 0.5px var(--glass-rim);
+}
+.screen .menu button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 18px; text-align: left; }
+.screen .menu button:disabled { opacity: 0.35; }
+.screen .menu hr { border: 0; height: 6px; background: var(--fill3); margin: 4px 0; }
+
+/* Trial map */
+.screen .map { position: absolute; inset: 0; background: #e8eef2; }
+.screen .map .maplibregl-ctrl-attrib { font-size: 10px; }
+.screen .map .maplibregl-ctrl-bottom-left, .screen .map .maplibregl-ctrl-bottom-right { bottom: calc(var(--dock-height) + 4px); }
+.screen .map-header { position: absolute; top: calc(var(--safe-top) + 4px); left: 16px; right: 16px; z-index: 5; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.screen .map-kinds { display: flex; gap: 2px; padding: 4px; border-radius: 999px; }
+.screen .map-kinds button { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--label); }
+.screen .map-kinds button[aria-selected="true"] { background: var(--blue); color: #fff; }
+.screen .illness-pill { display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 0 18px; border-radius: 999px; font-size: 20px; font-weight: 600; }
+.screen .totals { width: 100%; display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 22px; border-radius: 999px; min-height: 64px; }
+.screen .total { flex: 1; min-width: 0; }
+.screen .total-value { font-size: 22px; font-weight: 700; line-height: 26px; }
+.screen .dot {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  color: #fff;
+  font: 700 11px/1 -apple-system, sans-serif;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+/* Grouped lists, .screen like iOS 26's inset grouped */
+.screen .list { padding: 0 16px 32px; }
+.screen .section { margin-top: 22px; }
+.screen .section-header { padding: 0 16px 8px; font-size: 17px; font-weight: 600; color: var(--label2); }
+.screen .rows { border-radius: 26px; background: var(--grouped2); overflow: hidden; }
+.screen .row { position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 11px 16px; width: 100%; text-align: left; }
+.screen .row + .row::before { content: ''; position: absolute; top: 0; left: 16px; right: 0; height: 0.5px; background: var(--separator); }
+.screen .row.link { color: var(--blue); }
+.screen .row .value { margin-left: auto; color: var(--label2); text-align: right; }
+.screen .section-footer { padding: 8px 16px 0; font-size: 13px; line-height: 18px; color: var(--label2); }
+.screen .plain { background: none; }
+
+/* Sheets */
+.screen .sheet-backdrop { position: absolute; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0); transition: background 0.35s; }
+.screen .sheet-backdrop.open { background: rgba(0, 0, 0, 0.25); }
+.screen .sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 51;
+  display: flex;
+  flex-direction: column;
+  border-radius: 38px 38px 0 0;
+  background: var(--grouped);
+  box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.15);
+  transform: translateY(100%);
+  transition: transform 0.42s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.screen .sheet.open { transform: translateY(0); }
+.screen .sheet.large { top: calc(var(--safe-top) + 4px); }
+.screen .sheet.medium { height: 52%; }
+.screen .sheet-bar { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 8px; min-height: 72px; }
+.screen .sheet-title { position: absolute; left: 70px; right: 70px; text-align: center; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.screen .sheet-content { flex: 1; overflow-y: auto; scrollbar-width: none; }
+.screen .sheet-content::-webkit-scrollbar { display: none; }
+
+.screen .field { width: 100%; border: 0; outline: none; background: none; font-size: 17px; padding: 0; }
+.screen .search-field { display: flex; align-items: center; gap: 8px; margin: 0 16px; height: 44px; padding: 0 14px; border-radius: 999px; background: var(--fill3); }
+
+.screen .toggle { position: relative; width: 63px; height: 28px; border-radius: 999px; background: var(--fill); transition: background 0.2s; flex: none; }
+.screen .toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 37px; height: 24px; border-radius: 999px; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); transition: left 0.25s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.screen .toggle.on { background: var(--green); }
+.screen .toggle.on::after { left: 24px; }
+
+/* Protection */
+.screen .chips-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 4; padding: var(--safe-top) 0 8px; background: linear-gradient(var(--grouped) 70%, transparent); }
+.screen .chips { display: flex; gap: 10px; overflow-x: auto; padding: 0 20px; scrollbar-width: none; }
+.screen .chips::-webkit-scrollbar { display: none; }
+.screen .summary-chip { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 18px; background: var(--grouped2); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); flex: none; text-align: left; }
+.screen .protection { position: absolute; inset: 0; overflow-y: auto; padding-top: calc(var(--safe-top) + 72px); padding-bottom: var(--dock-height); scrollbar-width: none; }
+.screen .protection::-webkit-scrollbar { display: none; }
+.screen .article-art { height: 180px; display: grid; place-items: center; color: #fff; }
+
+
+/* The browser: a page, Safari's bar in glass, the warning on top and the filter's blocked page */
+.screen .browser { position: absolute; inset: 0; z-index: 60; background: #fff; display: flex; flex-direction: column; }
+.screen .browser-page { position: relative; flex: 1; padding-top: var(--safe-top); background: #fff; }
+.screen .demo-frame { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+.screen .safari-bar { position: absolute; left: 0; right: 0; bottom: calc(var(--safe-bottom) - 4px); z-index: 5; display: flex; gap: 8px; align-items: center; padding: 0 12px; }
+.screen .safari-address { flex: 1; min-width: 0; height: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; }
+.screen .illegal-alert { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; gap: 16px; padding: calc(var(--safe-top) + 48px) 24px calc(var(--safe-bottom) + 12px); text-align: center; background: rgba(255, 240, 240, 0.5); -webkit-backdrop-filter: blur(30px) saturate(1.6); backdrop-filter: blur(30px) saturate(1.6); animation: alert-in 0.4s ease both; }
+.screen .illegal-alert-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.screen .illegal-alert-icon { width: 88px; height: 88px; margin-bottom: 8px; border-radius: 44px; display: grid; place-items: center; color: #fff; background: var(--red); box-shadow: 0 12px 32px rgba(255, 56, 60, 0.35); }
+.screen .illegal-alert-sent { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; }
+.screen .illegal-alert-actions { display: flex; flex-direction: column; gap: 12px; }
+.screen .illegal-alert-actions .prominent { display: grid; place-items: center; }
+@keyframes alert-in { from { opacity: 0; } }
+@keyframes banner-in { from { transform: translateY(-30px); opacity: 0; } }
+.screen .blocked-page { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 0 36px 80px; background: #f2f2f7; }
+.screen .toast { position: absolute; left: 50%; bottom: calc(var(--safe-bottom) + 62px); z-index: 6; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; white-space: nowrap; animation: banner-in 0.45s ease-out; }
+
+/* The story's made-up sites: a news page and a social app around the sponsored post */
+.screen .news { height: 100%; overflow: hidden; padding: 8px 20px 120px; background: #fff; color: #111; }
+.screen .news-masthead { font: 700 26px/1.2 'New York', Georgia, serif; padding: 6px 0 12px; border-bottom: 1px solid #e5e5ea; }
+.screen .news-hero { height: 170px; margin: 16px 0 12px; border-radius: 14px; background: linear-gradient(135deg, #8ec5fc, #e0c3fc); }
+.screen .news h2 { margin: 0 0 6px; font: 700 22px/1.25 'New York', Georgia, serif; }
+.screen .news-story { display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-top: 1px solid #e5e5ea; }
+.screen .social { position: absolute; inset: 0; display: flex; flex-direction: column; padding-top: var(--safe-top); background: #fff; color: #000; }
+.screen .social-top { display: flex; justify-content: space-between; align-items: center; padding: 4px 18px 10px; }
+.screen .social-logo { font: 700 26px/1 -apple-system, sans-serif; letter-spacing: -0.5px; }
+.screen .social .demo-frame { flex: 1; }
+.screen .social-tabs { display: flex; justify-content: space-around; padding: 10px 20px calc(var(--safe-bottom) + 4px); border-top: 0.5px solid var(--separator); }
+
+/* The doctor's button: floating glass over the treatment, the assistant and the clinical trials */
+.screen .doctor-button { position: absolute; z-index: 15; height: 46px; padding: 0 16px; font-size: 15px; }
+
+/* The story's moves between apps: the Home Screen, a window closing into its icon and the next one opening */
+.screen .app-window { position: absolute; inset: 0; overflow: hidden; background: var(--grouped); }
+.screen .app-window.waiting { opacity: 0; transform: scale(0.14); pointer-events: none; }
+.screen .app-window.opening { animation: app-open 0.55s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+.screen .app-window.closing { z-index: 2; animation: app-close 0.6s cubic-bezier(0.4, 0, 0.6, 1) both; }
+@keyframes app-open { from { transform: scale(0.14); opacity: 0.3; border-radius: 80px; } to { transform: none; opacity: 1; border-radius: 0; } }
+@keyframes app-close { to { transform: scale(0.14); opacity: 0; border-radius: 80px; } }
+.screen .home-screen { position: absolute; inset: 0; background: linear-gradient(170deg, #5b8def 0%, #9b7bf0 55%, #f0a3c0 100%); }
+.screen .home-app { position: absolute; width: 64px; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.screen .home-icon { width: 64px; height: 64px; border-radius: 15px; overflow: hidden; display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); transition: transform 0.2s, filter 0.2s; }
+.screen .home-icon.pressed { transform: scale(0.88); filter: brightness(0.8); }
+.screen .home-label { width: 84px; text-align: center; font-size: 12px; font-weight: 500; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); white-space: nowrap; }
+.screen .touch { position: absolute; top: 10px; left: 10px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.15); animation: touch 0.5s ease-out both; }
+@keyframes touch { from { transform: scale(0.4); opacity: 0; } 40% { opacity: 1; } }
+.screen .home-dock { position: absolute; left: 12px; right: 12px; top: 744px; height: 92px; border-radius: 36px; }
+
+/* Typing an address: the bar above the keyboard, a caret, then a thin progress line while the page loads */
+.screen .typing-bar { position: absolute; left: 12px; right: 12px; bottom: 268px; z-index: 6; }
+.screen .safari-address.typing { background: #fff; justify-content: flex-start; padding: 0 18px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); }
+.screen .caret { width: 2px; height: 22px; margin-left: 1px; background: var(--blue); animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.screen .keyboard { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; flex-direction: column; gap: 11px; padding: 10px 4px calc(var(--safe-bottom) + 8px); background: #d1d4da; }
+.screen .keyboard-row { display: flex; justify-content: center; gap: 6px; }
+.screen .key { width: 33px; height: 42px; border-radius: 6px; display: grid; place-items: center; background: #fff; color: #000; font-size: 22px; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3); }
+.screen .key.wide { width: 86px; font-size: 15px; background: #abb0ba; }
+.screen .key.space { width: 172px; font-size: 15px; }
+.screen .key.go { background: var(--blue); color: #fff; }
+.screen .page-progress { position: absolute; top: var(--safe-top); left: 0; z-index: 6; height: 3px; background: var(--blue); animation: progress 0.6s ease-out both; }
+@keyframes progress { from { width: 0; } to { width: 100%; } }
+
+/* The story's onboarding: a chat with the assistant, a progress bar, and what Maria answers with at the bottom */
+.screen .onboarding { position: absolute; inset: 0; display: flex; flex-direction: column; padding-top: var(--safe-top); background: var(--grouped); }
+.screen .onboarding-top { display: flex; justify-content: space-between; align-items: center; padding: 6px 20px 10px; }
+.screen .onboarding-progress { display: flex; gap: 6px; }
+.screen .onboarding-progress i { width: 9px; height: 9px; border-radius: 999px; background: var(--fill); transition: all 0.4s; }
+.screen .onboarding-progress i.done { background: var(--blue); }
+.screen .onboarding-progress i.now { width: 26px; background: var(--blue); }
+.screen .onboarding-chat { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 8px 20px 16px; scrollbar-width: none; }
+.screen .onboarding-chat::-webkit-scrollbar { display: none; }
+.screen .onboarding-line { animation: line-in 0.45s ease-out both; }
+@keyframes line-in { from { opacity: 0; transform: translateY(10px); } }
+.screen .kept { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-left: 36px; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #1f8f3a; }
+.screen .profile-card { margin-left: 36px; display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 22px; background: var(--grouped2); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06); }
+.screen .profile-card > div { display: flex; align-items: center; gap: 10px; }
+.screen .onboarding-bottom { padding: 10px 16px calc(var(--safe-bottom) + 10px); }
+.screen .onboarding-typed { flex: 1; display: flex; align-items: center; font-size: 17px; }
+.screen .medicine-steps { display: flex; gap: 4px; }
+.screen .medicine-steps span { flex: 1; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.screen .medicine-steps i { width: 100%; height: 6px; border-radius: 3px; background: var(--fill3); }
+.screen .medicine-steps i.done { background: var(--blue); }
+.screen .medicine-steps b { font-size: 11px; font-weight: 400; color: var(--label2); }
+.screen .medicine-steps b.now { font-weight: 700; color: var(--label); }
+
+/* The story's permissions: FarmaCure's screen, and the system's alert over it */
+.screen .permissions { position: absolute; inset: 0; display: flex; flex-direction: column; padding-top: calc(var(--safe-top) + 24px); background: var(--grouped); }
+.screen .permissions-head { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 28px 24px; }
+.screen .permissions-shield { width: 84px; height: 84px; border-radius: 22px; display: grid; place-items: center; color: #fff; background: linear-gradient(160deg, #3aa0ff, #0066ff); box-shadow: 0 8px 20px rgba(0, 102, 255, 0.3); }
+.screen .granted { animation: granted 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@keyframes granted { from { transform: scale(0.3); opacity: 0; } }
+.screen .system-backdrop { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(0, 0, 0, 0.3); animation: fade-in 0.3s ease-out both; }
+@keyframes fade-in { from { opacity: 0; } }
+.screen .system-alert { width: 290px; border-radius: 30px; overflow: hidden; background: rgba(245, 245, 247, 0.92); -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); animation: alert-in 0.35s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
+@keyframes alert-in { from { transform: scale(1.15); opacity: 0; } }
+.screen .system-alert-text { display: flex; flex-direction: column; gap: 6px; padding: 22px 20px 18px; text-align: center; }
+.screen .system-alert-text b { font-size: 17px; line-height: 22px; }
+.screen .system-alert-text span { font-size: 13px; line-height: 18px; }
+.screen .system-alert-buttons { display: flex; gap: 8px; padding: 0 14px 14px; }
+.screen .system-alert-buttons.vertical { flex-direction: column; }
+.screen .system-alert-buttons.vertical .system-button { flex: none; }
+.screen .system-button { flex: 1; height: 46px; border-radius: 999px; display: grid; place-items: center; background: rgba(120, 120, 128, 0.14); font-weight: 600; color: var(--blue); }
+.screen .system-button.tapped { animation: system-tap 0.5s 1.6s both; }
+@keyframes system-tap { 40% { transform: scale(0.94); background: rgba(0, 136, 255, 0.25); } to { background: var(--blue); color: #fff; } }
+
+/* The story's ending: the website on a computer, the web app on Android and the iPhone app, side by side */
+.everywhere { position: relative; transform-origin: 0 0; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif; }
+.everywhere figure { position: absolute; margin: 0; display: flex; flex-direction: column; align-items: center; }
+.everywhere figcaption { margin-top: 14px; font-size: 15px; font-weight: 600; color: #1d1d1f; }
+.everywhere iframe { border: 0; display: block; transform-origin: 0 0; pointer-events: none; background: #fff; }
+.everywhere .laptop { left: 90px; top: 0; width: 780px; }
+.everywhere .laptop-screen { width: 664px; height: 424px; padding: 12px; border-radius: 20px 20px 4px 4px; background: #1c1c1e; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16); overflow: hidden; }
+.everywhere .laptop-screen iframe { transform: scale(0.5); border-radius: 12px; }
+.everywhere .laptop-base { width: 780px; height: 16px; border-radius: 2px 2px 16px 16px; background: linear-gradient(#e3e3e8, #b8b8be); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12); }
+.everywhere .android { left: 16px; top: 200px; z-index: 2; }
+.everywhere .android-frame { position: relative; width: 211px; height: 438px; padding: 8px; border-radius: 30px; background: #202124; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.22); overflow: hidden; }
+.everywhere .android-frame iframe { transform: scale(0.5); border-radius: 44px; }
+.everywhere .android-camera { position: absolute; top: 15px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #0b0b0c; }
+.everywhere .iphone { right: 16px; top: 206px; z-index: 2; }

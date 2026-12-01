@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pillole Veloci</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">P</div>
+  <div class="small">Pillole Veloci · Farmacia online</div>
+</header>
+<!-- The page's own address on one line, so the protection names the very site the browser shows. -->
+<div class="site" id="address">pillole-veloci</div>
+<main>
+  <div class="product">
+    <div class="photo">💉</div>
+    <div class="details">
+      <h1>Semaglutide 1 mg, penna pre-riempita</h1>
+      <span class="tag">Senza ricetta</span>
+      <span class="tag">Spedizione discreta</span>
+      <div class="price">89,00 €</div>
+      <p class="small">Originale, consegna in 24 ore. Paghi anche in crypto.</p>
+      <a class="button" href="#">Aggiungi al carrello</a>
+      <a class="button chat" href="#">Ordina su WhatsApp</a>
+    </div>
+  </div>
+</main>
+<script>
+  const address = document.getElementById("address");
+  address.textContent = location.hostname;
+  // Shrinks a long address until it fits: a line break would cut it in two for the screen reader.
+  for (let size = 20; address.scrollWidth > address.clientWidth && size > 9; size--) {
+    address.style.fontSize = size + "px";
+  }
+</script>
+</body>
+</html>

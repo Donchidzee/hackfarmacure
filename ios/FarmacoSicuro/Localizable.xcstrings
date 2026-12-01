@@ -1,0 +1,635 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+
+    },
+    "%@" : {
+
+    },
+    "%@ Every medicine has its own timing, so no one can predict the day for a single one. The usual wait is Italy's median in the EFPIA Patients W.A.I.T. Indicator 2025." : {
+
+    },
+    "%@ · %lld min on foot" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$lld min on foot"
+          }
+        }
+      }
+    },
+    "%@ · Sample Data" : {
+
+    },
+    "%@%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$@"
+          }
+        }
+      }
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@: %@" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "%lld studies" : {
+
+    },
+    "%lld studies here" : {
+
+    },
+    "1 study" : {
+
+    },
+    "1 study here" : {
+
+    },
+    "A clinical trial is the legal way to try a new treatment, with doctors. Only the illness's English name goes to the EMA's and ClinicalTrials.gov's public registries, never anything about you." : {
+
+    },
+    "A clinical trial is the legal way to try a new treatment. Whether one is right for you is up to your doctor, with the study's centre." : {
+
+    },
+    "A Question for Your Doctor" : {
+
+    },
+    "About %lld km away" : {
+
+    },
+    "Ad on screen" : {
+
+    },
+    "Add Your Illness" : {
+
+    },
+    "Add your illness, as your doctor names it, to see where it's studied and where it's looked after in Italy." : {
+
+    },
+    "Address (Optional)" : {
+
+    },
+    "Ages" : {
+
+    },
+    "AIFA asks who's reporting, so it can contact you. FarmaCure keeps these on your iPhone for next time." : {
+
+    },
+    "AIFA Report" : {
+
+    },
+    "All Threats" : {
+
+    },
+    "Also called %@" : {
+
+    },
+    "Articles" : {
+
+    },
+    "Ask anything…" : {
+
+    },
+    "Authorised Treatments" : {
+
+    },
+    "Back" : {
+
+    },
+    "Block Illegal Sites" : {
+
+    },
+    "Buying Online" : {
+
+    },
+    "Call 112" : {
+
+    },
+    "Can't reach the registries. Check your connection and try again." : {
+
+    },
+    "Check Sellers with Protection" : {
+
+    },
+    "Clear" : {
+
+    },
+    "Clear All Threats" : {
+
+    },
+    "Clear All Threats?" : {
+
+    },
+    "Clinical Trials" : {
+
+    },
+    "Close" : {
+
+    },
+    "Coming Up" : {
+
+    },
+    "Compilata con FarmaCure il %@. Da inviare a %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Compilata con FarmaCure il %1$@. Da inviare a %2$@."
+          }
+        }
+      }
+    },
+    "Continue" : {
+
+    },
+    "Couldn't Create the Form" : {
+
+    },
+    "Counts the medicines authorised across Europe, from %@. Which treatment is right for you is up to your doctor." : {
+
+    },
+    "Days Since" : {
+
+    },
+    "Delete" : {
+
+    },
+    "Demo" : {
+
+    },
+    "Details" : {
+
+    },
+    "Done" : {
+
+    },
+    "Edit" : {
+
+    },
+    "Email" : {
+
+    },
+    "EU Approval" : {
+
+    },
+    "European Approval" : {
+
+    },
+    "Farmacia" : {
+
+    },
+    "FarmaCure" : {
+
+    },
+    "FarmaCure can't tell an illness from symptoms: that's your doctor's job. If your doctor told you its name, write it here." : {
+
+    },
+    "FarmaCure filled in AIFA's official form for this threat. Check it, add your details, and send it." : {
+
+    },
+    "FarmaCure fills in AIFA's official form and sends it for you, so AIFA learns of every illegal site." : {
+
+    },
+    "FarmaCure fills in AIFA's official form for you." : {
+
+    },
+    "FarmaCure won't flag %@ again." : {
+
+    },
+    "Find Studies for %@" : {
+
+    },
+    "Follows the medicine you're waiting for, and warns you before you buy from an illegal seller." : {
+
+    },
+    "For example, sclerosi multipla" : {
+
+    },
+    "For Your Illness" : {
+
+    },
+    "Found" : {
+
+    },
+    "From %@. Only the illness's English name went to the registries, nothing about you. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "From %1$@. Only the illness's English name went to the registries, nothing about you. %2$@"
+          }
+        }
+      }
+    },
+    "From %@. Which centre is right for you is up to your doctor." : {
+
+    },
+    "Good Afternoon!" : {
+
+    },
+    "Good Evening!" : {
+
+    },
+    "Good Morning!" : {
+
+    },
+    "How Far Could You Travel?" : {
+
+    },
+    "If it's an emergency, call 112 now." : {
+
+    },
+    "Illness" : {
+
+    },
+    "Illness names from the assistant's dictionary and Orphanet, CC BY 4.0." : {
+
+    },
+    "Illness Studied" : {
+
+    },
+    "Illness, such as sclerosi multipla" : {
+
+    },
+    "In Italy" : {
+
+    },
+    "In your area" : {
+
+    },
+    "Joining a Trial" : {
+
+    },
+    "Looking for patients" : {
+
+    },
+    "Mark as Safe" : {
+
+    },
+    "Mark as Safe?" : {
+
+    },
+    "Meanwhile" : {
+
+    },
+    "Medicine" : {
+
+    },
+    "Mod. 336/01: Scheda di Segnalazione Standard" : {
+
+    },
+    "More" : {
+
+    },
+    "Name" : {
+
+    },
+    "Nearby Pharmacy" : {
+
+    },
+    "New Conversation" : {
+
+    },
+    "No open studies found for «%@». Try a broader name, or ask your doctor." : {
+
+    },
+    "No Threats" : {
+
+    },
+    "No threats flagged yet" : {
+
+    },
+    "Not Added" : {
+
+    },
+    "Not looking for patients now" : {
+
+    },
+    "Not named" : {
+
+    },
+    "Not Shared" : {
+
+    },
+    "Not shown" : {
+
+    },
+    "Now" : {
+
+    },
+    "Now At" : {
+
+    },
+    "Off" : {
+
+    },
+    "Official Sources" : {
+
+    },
+    "OK" : {
+
+    },
+    "On" : {
+
+    },
+    "On-Device AI" : {
+
+    },
+    "Only Studies Looking for Patients" : {
+
+    },
+    "Open Settings" : {
+
+    },
+    "Opens the map." : {
+
+    },
+    "Opens the system panel to share your screen with FarmaCure." : {
+
+    },
+    "Payment Method" : {
+
+    },
+    "Pharmacies Near Me" : {
+
+    },
+    "Phase" : {
+
+    },
+    "Phone (Optional)" : {
+
+    },
+    "Places" : {
+
+    },
+    "Prefer Not to Say" : {
+
+    },
+    "Preview Form" : {
+
+    },
+    "Protection" : {
+
+    },
+    "Recent Threats" : {
+
+    },
+    "Region" : {
+
+    },
+    "Reload" : {
+
+    },
+    "Rephrased on your iPhone, from the source only." : {
+
+    },
+    "Report an Offer to AIFA" : {
+
+    },
+    "Report Number" : {
+
+    },
+    "Report to AIFA" : {
+
+    },
+    "Reported to AIFA" : {
+
+    },
+    "Reported to AIFA for you" : {
+
+    },
+    "Safari won't open a site that sells medicine illegally. Uses Screen Time." : {
+
+    },
+    "Save" : {
+
+    },
+    "SCHEDA DI SEGNALAZIONE PER CASI SOSPETTI\nDI PRODOTTI CONTRAFFATTI E/O ILLEGALI" : {
+
+    },
+    "Screenshot" : {
+
+    },
+    "Screenshot of the offer" : {
+
+    },
+    "Search an Illness" : {
+
+    },
+    "Search or enter website" : {
+
+    },
+    "Searches another illness." : {
+
+    },
+    "Searching the official registries…" : {
+
+    },
+    "See on the Map" : {
+
+    },
+    "Seller" : {
+
+    },
+    "Send" : {
+
+    },
+    "Send to Your Doctor" : {
+
+    },
+    "Sending to AIFA" : {
+
+    },
+    "Sent to AIFA" : {
+
+    },
+    "Share the Questions" : {
+
+    },
+    "Shares a message in Italian with the study's code and registry." : {
+
+    },
+    "Show All Threats" : {
+
+    },
+    "Show Next Step" : {
+
+    },
+    "Shows the medicine's whole road, and what you can do meanwhile." : {
+
+    },
+    "Sites" : {
+
+    },
+    "Sites and ads that FarmaCure flags appear here." : {
+
+    },
+    "Sites and Threats" : {
+
+    },
+    "Source: %@" : {
+
+    },
+    "Start" : {
+
+    },
+    "Start Over" : {
+
+    },
+    "Stays on your iPhone. Only the illness's English name goes to the public trial registries. %@" : {
+
+    },
+    "Step %lld of %lld: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Step %1$lld of %2$lld: %3$@"
+          }
+        }
+      }
+    },
+    "Studies" : {
+
+    },
+    "Talk to your doctor. They know your history, and whether there are open clinical trials or other routes the law provides." : {
+
+    },
+    "The form goes to AIFA's certified email address. If your email provider can't send to it, send it from a certified mailbox." : {
+
+    },
+    "The Official Stops" : {
+
+    },
+    "The questions are in Italian, ready for your doctor." : {
+
+    },
+    "The registry doesn't say which town: each study's official page does." : {
+
+    },
+    "Thinking…" : {
+
+    },
+    "This threat is made up, so the email goes to you instead of AIFA." : {
+
+    },
+    "This threat will leave your history." : {
+
+    },
+    "Threats flagged" : {
+
+    },
+    "Threats Flagged" : {
+
+    },
+    "To find the studies and the wards nearest to you." : {
+
+    },
+    "Today" : {
+
+    },
+    "Travel" : {
+
+    },
+    "Try again in a moment." : {
+
+    },
+    "Turn Off Protection" : {
+
+    },
+    "Turn On Protection" : {
+
+    },
+    "Use My Location" : {
+
+    },
+    "Use this if FarmaCure flagged a safe site by mistake." : {
+
+    },
+    "Usual Wait" : {
+
+    },
+    "Usual Wait in Italy" : {
+
+    },
+    "View Report" : {
+
+    },
+    "Waiting Time" : {
+
+    },
+    "Waiting Times" : {
+
+    },
+    "Warns you before you buy medicine from an illegal seller." : {
+
+    },
+    "What can I help you with?" : {
+
+    },
+    "What You Found" : {
+
+    },
+    "When" : {
+
+    },
+    "Where Care Is in Italy" : {
+
+    },
+    "Where It's Studied" : {
+
+    },
+    "Whether a study is right for you is up to your doctor, with the study's centre. Bring the code to your next visit." : {
+
+    },
+    "Whole country" : {
+
+    },
+    "Write it as your doctor names it. Only its English name goes to the public trial registries, never anything about you." : {
+
+    },
+    "Yesterday" : {
+
+    },
+    "You get an alert, and the site stays open." : {
+
+    },
+    "Your Details" : {
+
+    },
+    "Your history will be empty. The number of threats flagged stays the same." : {
+
+    },
+    "Your Illness" : {
+
+    },
+    "Your Treatment" : {
+
+    },
+    "•" : {
+
+    }
+  },
+  "version" : "1.0"
+}

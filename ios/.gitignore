@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+
+# Swift Package Manager (swift test)
+.build/
+.swiftpm/
+
+# Python
+__pycache__/
+
+# Official data downloaded by scripts/build_official_lists.py
+data/raw/

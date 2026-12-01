@@ -1,0 +1,73 @@
+/* FarmaCure as a website for computers: a calm, readable page in the app's colours. */
+.sito { min-height: 100vh; background: #f5f6f8; color: #111; font: 17px/1.5 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif; -webkit-font-smoothing: antialiased; }
+.sito button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+.sito :focus-visible { outline: 3px solid #0088ff; outline-offset: 2px; border-radius: 10px; }
+
+.sito-bar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 32px; height: 72px; padding: 0 max(32px, calc((100vw - 1200px) / 2));
+  background: rgba(245, 246, 248, 0.82); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border-bottom: 0.5px solid rgba(60, 60, 67, 0.15); }
+.sito-logo { display: flex; align-items: center; gap: 10px; font-size: 21px !important; font-weight: 700; color: #0088ff !important; }
+.sito-logo span, .sito-logo { letter-spacing: -0.3px; }
+.sito-bar nav { display: flex; gap: 6px; flex: 1; }
+.sito-bar nav button { padding: 9px 16px; border-radius: 999px; font-weight: 600; color: #3c3c43; transition: background 0.25s; }
+.sito-bar nav button:hover { background: rgba(120, 120, 128, 0.12); }
+.sito-bar nav button.on { background: #0088ff; color: #fff; }
+.sito-illness { padding: 9px 16px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 0.5px rgba(60, 60, 67, 0.2); font-size: 15px !important; }
+
+.sito-main { max-width: 1200px; margin: 0 auto; padding: 0 32px 64px; }
+.sito-hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; padding: 64px 0 48px; }
+.sito-kicker { color: #0088ff; font-weight: 700; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 1px; font-size: 14px; }
+.sito-hero h1 { font-size: 56px; line-height: 1.05; letter-spacing: -1.5px; margin: 0 0 20px; }
+.sito-lead { font-size: 21px; color: #3c3c43; margin: 0 0 32px; max-width: 34em; }
+.sito-cta { display: flex; gap: 14px; }
+.sito-primary { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 999px; background: #0088ff !important; color: #fff !important; font-weight: 650 !important; font-size: 18px !important; box-shadow: 0 8px 24px rgba(0, 136, 255, 0.3); }
+.sito-secondary { padding: 15px 24px; border-radius: 999px; background: #fff !important; font-weight: 600 !important; box-shadow: 0 0 0 0.5px rgba(60, 60, 67, 0.2), 0 4px 14px rgba(0, 0, 0, 0.05); }
+.sito-secondary.wide { width: 100%; margin-top: 22px; }
+
+.sito-status { background: #fff; border-radius: 32px; padding: 32px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08); }
+.sito-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #6c6c70; background: #f2f2f7; padding: 6px 12px; border-radius: 999px; }
+.sito-days { font: 700 88px/1 ui-rounded, 'SF Pro Rounded', -apple-system, sans-serif; letter-spacing: -2px; margin-top: 18px; }
+.sito-days-label { color: #6c6c70; margin-bottom: 18px; }
+.sito-status h2 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.4px; }
+.sito-status p { color: #3c3c43; margin: 0; }
+.sito-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; padding-top: 20px; border-top: 0.5px solid rgba(60, 60, 67, 0.15); }
+.sito-facts b { display: block; font-size: 20px; } .sito-facts span { font-size: 14px; color: #6c6c70; }
+
+.sito-section { padding: 40px 0; }
+.sito-section h2 { font-size: 36px; letter-spacing: -0.8px; margin: 0 0 8px; }
+.sito-sub { color: #3c3c43; font-size: 19px; margin: 0 0 28px; max-width: 46em; }
+.sito-timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: 0; position: relative; }
+.sito-timeline::before { content: ''; position: absolute; top: 11px; left: 6%; right: 6%; height: 4px; border-radius: 2px; background: #e5e5ea; }
+.sito-timeline li { position: relative; padding: 0 10px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #6c6c70; }
+.sito-timeline li b { color: #111; font-size: 15px; line-height: 1.25; }
+.sito-timeline .dot { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 4px solid #d1d1d6; position: relative; z-index: 1; margin-bottom: 8px; }
+.sito-timeline li.done .dot { background: #0088ff; border-color: #0088ff; }
+.sito-timeline li.current .dot { background: #fff; border-color: #0088ff; box-shadow: 0 0 0 7px rgba(0, 136, 255, 0.18); }
+.sito-timeline li.current b { color: #0088ff; }
+
+.sito-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 24px 0; }
+.sito-cards article { background: #fff; border-radius: 26px; padding: 28px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); color: #0088ff; display: flex; flex-direction: column; gap: 10px; }
+.sito-cards h3 { color: #111; font-size: 22px; margin: 6px 0 0; letter-spacing: -0.3px; }
+.sito-cards p, .sito-cards ul { color: #3c3c43; margin: 0; }
+.sito-cards ul { padding-left: 20px; display: grid; gap: 6px; }
+.sito-link { display: inline-flex; align-items: center; gap: 6px; color: #0088ff !important; font-weight: 650 !important; margin-top: auto; padding-top: 8px; }
+
+.sito-page { padding-top: 36px; }
+.sito-pagehead { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 24px; }
+.sito-pagehead h1 { font-size: 40px; letter-spacing: -1px; margin: 0 0 6px; }
+.sito-pagehead p { margin: 0; color: #3c3c43; font-size: 19px; max-width: 48em; }
+.sito-icon { flex: none; width: 56px; height: 56px; border-radius: 16px; background: #0088ff; color: #fff; display: grid; place-items: center; margin-top: 4px; }
+
+.sito-panel { position: relative !important; inset: auto !important; width: 100%; border-radius: 28px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08), 0 0 0 0.5px rgba(60, 60, 67, 0.15); }
+.sito-panel .tab { position: absolute; inset: 0; }
+
+.sito-footer { border-top: 0.5px solid rgba(60, 60, 67, 0.15); padding: 32px max(32px, calc((100vw - 1200px) / 2)) 48px; display: grid; gap: 8px; color: #6c6c70; font-size: 15px; }
+.sito-care a { color: #ff383c; font-weight: 700; }
+
+/* the app's sheets, as centred dialogs over the page */
+.sito-overlay { position: fixed !important; inset: 0 !important; z-index: 100; background: transparent !important; pointer-events: none; overflow: visible !important; }
+.sito-overlay .sheet-backdrop.open { pointer-events: auto; }
+.sito-overlay .sheet { left: 50%; right: auto; bottom: auto; top: 50% !important; width: min(680px, 92vw); height: min(84vh, 800px) !important; border-radius: 28px;
+  opacity: 0; transform: translate(-50%, -46%) scale(0.98); transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.25, 1), opacity 0.3s ease; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.25); }
+.sito-overlay .sheet.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+
+@media (prefers-reduced-motion: reduce) { .sito *, .sito *::before, .sito *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; } }

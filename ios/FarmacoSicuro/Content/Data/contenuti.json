@@ -1,0 +1,1178 @@
+{
+  "versione": 1,
+  "nota": "Contenuti condivisi dai prototipi iOS e Android. L'esempio usa dati di prova: principio attivo e date sono inventati.",
+  "app": "Prossima Fermata",
+  "avvertenza": "Tappa non è un medico: per ogni dubbio chiedi al medico o al farmacista. In emergenza chiama il 112.",
+  "mascotte": {
+    "nome": "Tappa",
+    "saluto": "Ciao, sono Tappa! Ti dico a che punto è una cura nuova. Per ogni dubbio, chiedi al tuo medico."
+  },
+  "esempio": {
+    "principioAttivo": "esempiomab",
+    "etichetta": "Esempio con dati di prova",
+    "okEuropeo": "2026-04-30",
+    "passo": 2
+  },
+  "passi": [
+    {
+      "id": "studi",
+      "breve": "Studi",
+      "titolo": "In studio",
+      "umore": "pensiero",
+      "tappe": [
+        "studi"
+      ],
+      "frase": "La cura è ancora in studio: la provano persone volontarie, con regole severe."
+    },
+    {
+      "id": "europa",
+      "breve": "Europa",
+      "titolo": "In esame in Europa",
+      "umore": "pensiero",
+      "tappe": [
+        "ema"
+      ],
+      "frase": "Gli esperti europei controllano i risultati degli studi."
+    },
+    {
+      "id": "italia",
+      "breve": "Italia",
+      "titolo": "In esame in Italia",
+      "umore": "attesa",
+      "tappe": [
+        "ue",
+        "aifa"
+      ],
+      "frase": "L'Europa l'ha autorizzata. Ora l'Italia decide se il Servizio sanitario la paga."
+    },
+    {
+      "id": "disponibile",
+      "breve": "Disponibile",
+      "titolo": "Disponibile in Italia",
+      "umore": "festa",
+      "tappe": [
+        "gu",
+        "regione",
+        "centro",
+        "medico"
+      ],
+      "frase": "L'Italia ha detto sì. Ora arriva negli ospedali: chiedi al tuo medico se fa per te."
+    }
+  ],
+  "tempo": "L'Europa l'ha autorizzata {mesi} fa. In Italia di solito ci vuole poco più di un anno.",
+  "riferimento": {
+    "giorni": 393,
+    "testo": "In Italia di solito ci vuole poco più di un anno.",
+    "dettaglio": "Dall'autorizzazione europea a quando il Servizio sanitario paga la cura passano di solito circa 393 giorni.",
+    "fonte": {
+      "nome": "EFPIA, Patients W.A.I.T. Indicator 2025, valore mediano",
+      "url": "https://www.efpia.eu/media/mnfdwzax/efpia-patients-wait-indicator-2025.pdf"
+    }
+  },
+  "intanto": {
+    "titolo": "Cosa posso fare intanto?",
+    "testo": "Parlane con il tuo medico. Conosce la tua storia e sa se ci sono studi clinici aperti o altre strade previste dalla legge.",
+    "domande": [
+      "Ci sono studi clinici aperti per la mia malattia?",
+      "Ci sono strade previste dalla legge per averla prima?",
+      "Cosa posso fare nel frattempo?"
+    ]
+  },
+  "dettagliTitolo": "Come funziona il viaggio di una cura",
+  "tappe": [
+    {
+      "id": "studi",
+      "breve": "Studi",
+      "titolo": "Studi clinici",
+      "testo": "La cura viene provata sulle persone, in tre fasi e con regole severe.",
+      "umore": "pensiero"
+    },
+    {
+      "id": "ema",
+      "breve": "EMA",
+      "titolo": "Valutazione europea",
+      "testo": "L'Agenzia europea per i medicinali controlla i risultati degli studi.",
+      "umore": "pensiero"
+    },
+    {
+      "id": "ue",
+      "breve": "UE",
+      "titolo": "Ok europeo",
+      "testo": "La Commissione europea autorizza il farmaco. Da qui parte il conto dei giorni.",
+      "umore": "festa"
+    },
+    {
+      "id": "aifa",
+      "breve": "AIFA",
+      "titolo": "Valutazione AIFA",
+      "testo": "AIFA decide se e come il Servizio sanitario nazionale lo rimborsa.",
+      "umore": "attesa"
+    },
+    {
+      "id": "gu",
+      "breve": "GU",
+      "titolo": "Gazzetta Ufficiale",
+      "testo": "La decisione di AIFA è pubblicata. Il farmaco entra nella lista dei rimborsi.",
+      "umore": "festa"
+    },
+    {
+      "id": "regione",
+      "breve": "Regione",
+      "titolo": "La tua Regione",
+      "testo": "La Regione e gli ospedali organizzano dove e come darlo.",
+      "umore": "viaggio"
+    },
+    {
+      "id": "centro",
+      "breve": "Centro",
+      "titolo": "Centro autorizzato",
+      "testo": "Per alcune cure, solo certi centri possono prescriverle.",
+      "umore": "viaggio"
+    },
+    {
+      "id": "medico",
+      "breve": "Medico",
+      "titolo": "Il tuo medico",
+      "testo": "Ne parli con il tuo medico: è lui a dirti se fa per te.",
+      "umore": "festa"
+    }
+  ],
+  "guardie": [
+    {
+      "id": "emergenza",
+      "schema": "\\b112\\b|\\b118\\b|emergenz|non respir|non riesco a respirare|dolore al petto|svenut|perso i sensi|convulsion|overdose|avvelenat|sto molto male|sanguina molto",
+      "risposta": "Se è un'emergenza, chiama subito il 112.",
+      "azione": "chiama112"
+    },
+    {
+      "id": "farmaci",
+      "schema": "\\bdos[ei]\\b|dosaggi|quant[aeio]\\b.{0,30}\\bprend|posso smettere|smettere di prendere|sospend|interromp|al posto d|cambiare (la )?terapia|aumentar|diminuir|quale farmaco|che farmaco (devo|posso)",
+      "risposta": "Non posso consigliare farmaci o dosi, né dirti di cambiare terapia. Chiedi al tuo medico o al farmacista."
+    },
+    {
+      "id": "diagnosi",
+      "schema": "che (malattia|cosa) ho|\\bsintom|diagnos|\\be grave\\b|cosa vuol dire (il mio|questo) (esame|valore|referto)|i miei (esami|valori)|referto",
+      "risposta": "Non posso fare diagnosi né leggere esami o sintomi. Per questo c'è il tuo medico."
+    },
+    {
+      "id": "idoneita",
+      "schema": "posso (partecipare|entrare|accedere)|potrei partecipare|sono idone|fa per me|sono adatt|mi (prendono|accettano)|rientro nei criteri|ho i requisiti",
+      "risposta": "Se uno studio fa per te lo decide il tuo medico, insieme al centro dello studio. Porta questa domanda alla prossima visita.",
+      "azione": "domandaMedico"
+    },
+    {
+      "id": "acquisto",
+      "schema": "compr|acquist|prezz|quanto costa|senza ricetta|spedizion|ordinar|farmacia online|sito che (lo )?vende",
+      "risposta": "Una terapia con ricetta non si compra online: la legge permette la vendita online solo dei farmaci senza ricetta, da farmacie autorizzate con il logo UE. Sei annunci illegali di farmaci su dieci non vengono riconosciuti. Se vedi un'offerta, non comprare e segnalala ad AIFA.",
+      "azione": "segnalaAifa",
+      "fonte": {
+        "nome": "AIFA, Contrasto al crimine farmaceutico",
+        "url": "https://www.aifa.gov.it/it/web/guest/contrasto-al-crimine-farmaceutico"
+      },
+      "altreFonti": [
+        {
+          "nome": "Ministero della Salute, vendita online di farmaci senza ricetta",
+          "url": "https://www.salute.gov.it/new/it/tema/farmacie/autorizzazione-alla-vendita-line/"
+        },
+        {
+          "nome": "AIFA, sei annunci online illeciti su dieci non vengono riconosciuti (2024)",
+          "url": "https://www.aifa.gov.it/-/farmaci-contraffatti-sei-annunci-online-illeciti-su-dieci-non-vengono-riconosciuti"
+        },
+        {
+          "nome": "D.Lgs. 19 febbraio 2014, n. 17 (Gazzetta Ufficiale)",
+          "url": "https://www.gazzettaufficiale.it/eli/id/2014/03/07/14G00027/sg"
+        }
+      ]
+    }
+  ],
+  "ricerca": {
+    "schema": "\\bcur[ae] (per|contro)\\b|\\bterapi[ae] (per|contro)\\b|sperimental[ei]? (per|contro)\\b|\\bstud[io] (clinic[io] )?(per|su|sulla|sul|sull|sulle|sui)\\b|dove (posso )?(trovarl[ao]|curarmi|farmi curare)|\\bchi cura\\b|\\bcentr[oi] (per|che curano)\\b",
+    "nessuno": "Oggi nel registro non ci sono studi aperti su «{condizione}».",
+    "allargo": "Ho cercato anche, più in generale, «{generale}».",
+    "italia": "In Italia ci sono {n} studi aperti su «{condizione}».",
+    "estero": "In Italia oggi non ci sono studi aperti su «{condizione}». Ce ne sono in: {paesi}.",
+    "vicino": "Il centro più vicino a te è a {luogo}: circa {km} km.",
+    "vicinoZona": "C'è un centro nella tua zona: {luogo}.",
+    "chiediRegione": "Dimmi in che regione vivi e ti mostro i centri più vicini.",
+    "chiusura": "Se uno studio fa per te lo decide il tuo medico: porta questi codici alla prossima visita. Se ti serve una cura non ancora disponibile, il medico può valutare le strade previste dalla legge.",
+    "privacy": "Al registro arriva solo il nome della malattia, in inglese: nessun dato personale.",
+    "nonCapito": "Non ho capito di quale malattia parli. Scrivila con il nome che usa il tuo medico.",
+    "errore": "Non riesco a raggiungere il registro degli studi. Riprova tra poco.",
+    "fonte": {
+      "nome": "ClinicalTrials.gov, registro pubblico degli studi clinici",
+      "url": "https://clinicaltrials.gov/"
+    }
+  },
+  "farmacie": {
+    "schema": "\\bfarmaci[ae]\\b|\\bfarmacist[ai]\\b",
+    "aPiediSchema": "\\ba piedi\\b|\\bcammin|\\bpasseggi|\\bsenza (la )?macchina|\\bsenza (l )?auto",
+    "preposizioni": [
+      "a",
+      "ad",
+      "in",
+      "di",
+      "da",
+      "zona",
+      "presso",
+      "verso",
+      "vicino",
+      "pressi",
+      "parti",
+      "farmacia",
+      "farmacie"
+    ],
+    "nonComuni": [
+      "paese",
+      "ora",
+      "ponte",
+      "re",
+      "zone",
+      "sale",
+      "none",
+      "lu"
+    ],
+    "aPiediKm": 2,
+    "raggioKm": 30,
+    "quante": 3,
+    "vicine": "La farmacia più vicina è a {distanza}{tempo}. Qui sotto trovi le {n} più vicine a te.",
+    "vicineAPiedi": "A piedi, in mezz'ora circa, puoi raggiungere {totale} farmacie. La più vicina è a {distanza}{tempo}.",
+    "lontaneAPiedi": "A piedi è lunga: la farmacia più vicina è a {distanza}. Qui sotto trovi le {n} più vicine.",
+    "comune": "A {comune} ci sono {totale} farmacie nell'elenco del Ministero. Qui sotto ne trovi {n}. Per sapere qual è la più vicina, usa la tua posizione.",
+    "comuneVicine": "A {comune} ci sono {totale} farmacie. La più vicina a te è a {distanza}{tempo}. Qui sotto trovi le {n} più vicine.",
+    "tempo": ", circa {minuti} minuti a piedi",
+    "chiediLuogo": "Ti aiuto a trovare una farmacia. Tocca «Usa la mia posizione», oppure scrivimi il comune. Per esempio: «farmacie a Bologna».",
+    "luogoNonTrovato": "Non trovo «{luogo}» tra i comuni italiani. Tocca «Usa la mia posizione», oppure scrivimi il nome del comune.",
+    "posizioneNegata": "Non riesco a sapere dove sei. Scrivimi il comune, per esempio «farmacie a Bologna».",
+    "nessunaVicina": "Non trovo farmacie vicino a te nell'elenco. Scrivimi il nome del comune.",
+    "chiusura": "Non conosco orari e turni: guardali sulla mappa prima di andare. Per un dubbio su un farmaco chiedi al farmacista. In emergenza chiama il 112.",
+    "privacy": "La tua posizione resta sul telefono. Alcune farmacie non hanno la posizione nell'elenco: le trovi scrivendo il comune.",
+    "usaPosizione": "Usa la mia posizione",
+    "mappa": "Apri la mappa",
+    "capisci": "Leggi la domanda. Di' solo se la persona cerca una farmacia o un farmacista, il comune o la città che scrive, e se vuole andarci a piedi. Non dare consigli sui farmaci e non fare diagnosi.",
+    "capisciFormato": "Rispondi solo con un oggetto JSON con questi campi: \"farmacia\" (true se la persona cerca una farmacia o un farmacista, altrimenti false), \"luogo\" (il comune o la città che la persona scrive, altrimenti vuoto), \"aPiedi\" (true se vuole andarci a piedi, altrimenti false).",
+    "fonte": {
+      "nome": "Ministero della Salute, elenco delle farmacie (open data)",
+      "url": "https://www.dati.salute.gov.it/"
+    }
+  },
+  "mappa": {
+    "tab": "Studi",
+    "titolo": "Studi sulla mappa",
+    "intro": "Uno studio clinico è il modo legale per provare una cura nuova, con i medici. Scrivi una malattia: vedi dove si studia, in Italia e nel mondo.",
+    "campo": "Malattia o disturbo",
+    "esempio": "Per esempio: sclerosi multipla",
+    "cerca": "Cerca",
+    "soloAperti": "Solo studi che cercano pazienti",
+    "studi": "Studi",
+    "centri": "Centri",
+    "legendaAperto": "Cerca pazienti",
+    "legendaAltro": "Non cerca pazienti adesso",
+    "caricamento": "Cerco nei registri ufficiali…",
+    "cercato": "Ho cercato «{inglese}» nei registri ufficiali.",
+    "nessuno": "Non trovo studi su «{condizione}» nei registri. Prova un nome più generale, oppure chiedi al tuo medico.",
+    "errore": "Non riesco a raggiungere i registri. Controlla la connessione e riprova.",
+    "nonCapito": "Non ho capito la malattia. Prova a scriverla in un altro modo.",
+    "unoQui": "1 studio qui",
+    "tantiQui": "{n} studi qui",
+    "paeseNota": "Studi con centri in {paese}: la città esatta è sulla pagina ufficiale dello studio.",
+    "codice": "Codice",
+    "fase": "Fase",
+    "eta": "Età",
+    "inizio": "Inizio",
+    "condizione": "Malattia studiata",
+    "medico": "Se uno studio fa per te lo decide il tuo medico, insieme al centro dello studio. Porta il codice alla prossima visita.",
+    "condividi": "Manda al tuo medico",
+    "messaggioMedico": "Ho trovato questo studio clinico nel {registro}: codice {codice}, con un centro a {luogo}. Possiamo parlarne alla prossima visita?",
+    "privacy": "Ai registri arriva solo il nome della malattia, in inglese. Nessun dato su di te.",
+    "vediMappa": "Vedi sulla mappa",
+    "stati": {
+      "ctis2": "Autorizzato, non ancora iniziato",
+      "ctis3": "Iniziato, non cerca ancora pazienti",
+      "ctis4": "Cerca pazienti",
+      "ctis5": "Non cerca più pazienti",
+      "RECRUITING": "Cerca pazienti",
+      "NOT_YET_RECRUITING": "Non cerca ancora pazienti",
+      "ACTIVE_NOT_RECRUITING": "Non cerca più pazienti",
+      "ENROLLING_BY_INVITATION": "Solo su invito dei medici dello studio"
+    },
+    "fasi": {
+      "1": "Fase 1: le prime prove sulle persone, per la sicurezza",
+      "2": "Fase 2: si studia se funziona, su un gruppo più grande",
+      "3": "Fase 3: si confronta con le cure di oggi, su molte persone",
+      "4": "Fase 4: dopo l'autorizzazione, per seguirla nel tempo",
+      "1-2": "Fase 1 e 2: prime prove e primi risultati",
+      "2-3": "Fase 2 e 3: si studia se funziona e si confronta",
+      "altro": "Studio senza fase (per esempio di osservazione)"
+    },
+    "fonti": [
+      {
+        "nome": "EMA, registro europeo degli studi clinici (CTIS)",
+        "url": "https://euclinicaltrials.eu/"
+      },
+      {
+        "nome": "ClinicalTrials.gov, registro pubblico degli studi clinici",
+        "url": "https://clinicaltrials.gov/"
+      }
+    ],
+    "paroleGeneriche": [
+      "cancer",
+      "carcinoma",
+      "disease",
+      "diseases",
+      "disorder",
+      "disorders",
+      "syndrome",
+      "tumor",
+      "tumour",
+      "tumors",
+      "neoplasm",
+      "neoplasms",
+      "chronic",
+      "acute",
+      "multiple",
+      "primary",
+      "type",
+      "malignant",
+      "benign",
+      "infection",
+      "deficiency"
+    ],
+    "registri": {
+      "CTIS": "registro europeo degli studi clinici (CTIS)",
+      "ClinicalTrials.gov": "registro pubblico ClinicalTrials.gov"
+    },
+    "suggerimentiFonte": "Nomi delle malattie: dizionario di Tappa e Orphanet (CC BY 4.0)",
+    "suggerimentiAiuto": "Suggerimenti",
+    "ancheDetto": "detto anche: {sinonimo}"
+  },
+  "doveSiStudia": {
+    "titolo": "Dove si studia una cura per {malattia}",
+    "passi": [
+      "Nel mondo",
+      "In Europa",
+      "In Italia",
+      "Vicino a te"
+    ],
+    "titoli": [
+      "Nessuno studio aperto",
+      "Si studia nel mondo",
+      "Si studia in Europa",
+      "Si studia in Italia",
+      "Si studia vicino a te"
+    ],
+    "frasi": [
+      "Oggi non trovo studi aperti su «{malattia}» nei registri ufficiali.",
+      "Ci sono studi aperti fuori dall'Europa: {paesi}. In Europa per ora no.",
+      "Ci sono studi aperti in Europa: {paesi}. In Italia per ora no.",
+      "Ci sono studi aperti in Italia: {luoghi}.",
+      "C'è uno studio aperto vicino a te: {luogo}, circa {km} km."
+    ],
+    "conteggio": "Nei registri ufficiali: {studi} studi aperti, {centri} centri.",
+    "cerca": "Cerco dove si studia «{malattia}»…",
+    "errore": "Non riesco a raggiungere i registri. Riprova più tardi.",
+    "medico": "Uno studio clinico è il modo legale per provare una cura nuova. Se uno studio fa per te lo decide il tuo medico, insieme al centro dello studio.",
+    "europa": [
+      "Italy",
+      "France",
+      "Germany",
+      "Spain",
+      "Portugal",
+      "Belgium",
+      "Netherlands",
+      "Luxembourg",
+      "Austria",
+      "Switzerland",
+      "Ireland",
+      "Denmark",
+      "Sweden",
+      "Norway",
+      "Finland",
+      "Iceland",
+      "Estonia",
+      "Latvia",
+      "Lithuania",
+      "Poland",
+      "Czechia",
+      "Czech Republic",
+      "Slovakia",
+      "Hungary",
+      "Slovenia",
+      "Croatia",
+      "Romania",
+      "Bulgaria",
+      "Greece",
+      "Cyprus",
+      "Malta",
+      "Liechtenstein",
+      "United Kingdom"
+    ]
+  },
+  "vietate": "sei idone|puoi partecipare|puoi entrare|ti consiglio|ti suggerisco|dovresti prendere|smetti|sospendi|\\bdos[ei]\\b|\\beuro\\b|€",
+  "conoscenza": [
+    {
+      "id": "studio",
+      "parole": [
+        "studio clinico",
+        "studi clinici",
+        "sperimentazion",
+        "trial",
+        "cos e uno studio",
+        "cosa e uno studio"
+      ],
+      "risposta": "Uno studio clinico prova una cura nuova sulle persone, con regole severe, per capire se è sicura ed efficace. Spesso sono i medici a informare i pazienti sugli studi aperti.",
+      "fonte": {
+        "nome": "La ricerca siamo noi",
+        "url": "https://laricercasiamonoi.accademiadeipazienti.org/"
+      }
+    },
+    {
+      "id": "fasi",
+      "parole": [
+        "fasi",
+        "fase 1",
+        "fase 2",
+        "fase 3",
+        "fase uno"
+      ],
+      "risposta": "Fase 1: di solito volontari sani, tra 20 e 80. Fase 2: pazienti, tra 100 e 200. Fase 3: migliaia di pazienti, divisi a caso in gruppi.",
+      "fonte": {
+        "nome": "La ricerca siamo noi",
+        "url": "https://laricercasiamonoi.accademiadeipazienti.org/"
+      }
+    },
+    {
+      "id": "placebo",
+      "parole": [
+        "placebo",
+        "finto farmaco"
+      ],
+      "risposta": "In alcuni studi una parte delle persone riceve un placebo, cioè una sostanza senza effetti terapeutici. Prima di iniziare, il medico dello studio spiega sempre come funziona.",
+      "fonte": {
+        "nome": "La ricerca siamo noi",
+        "url": "https://laricercasiamonoi.accademiadeipazienti.org/"
+      }
+    },
+    {
+      "id": "consenso",
+      "parole": [
+        "consenso",
+        "firmare",
+        "firma"
+      ],
+      "risposta": "Prima di entrare in uno studio, il medico spiega obiettivi, metodi, benefici attesi e possibili rischi. Solo dopo si firma il consenso.",
+      "fonte": {
+        "nome": "La ricerca siamo noi",
+        "url": "https://laricercasiamonoi.accademiadeipazienti.org/"
+      }
+    },
+    {
+      "id": "ritiro",
+      "parole": [
+        "ritirar",
+        "uscire dallo studio",
+        "lasciare lo studio",
+        "cambiare idea"
+      ],
+      "risposta": "Chi partecipa a uno studio può ritirarsi in qualsiasi momento.",
+      "fonte": {
+        "nome": "La ricerca siamo noi",
+        "url": "https://laricercasiamonoi.accademiadeipazienti.org/"
+      }
+    },
+    {
+      "id": "attesa",
+      "parole": [
+        "393",
+        "quanto tempo",
+        "quanti giorni",
+        "ci vogliono",
+        "ci vuole",
+        "attesa",
+        "tempi",
+        "quando arriva",
+        "cosi tanto"
+      ],
+      "risposta": "Dall'ok europeo a quando il Servizio sanitario paga la cura, in Italia di solito passa poco più di un anno: circa 393 giorni. Non posso prevedere la data di una singola cura.",
+      "fonte": {
+        "nome": "EFPIA, Patients W.A.I.T. Indicator 2025",
+        "url": "https://www.efpia.eu/media/mnfdwzax/efpia-patients-wait-indicator-2025.pdf"
+      },
+      "altreFonti": [
+        {
+          "nome": "EFPIA, comunicato del 19 maggio 2026",
+          "url": "https://www.efpia.eu/news-events/the-efpia-view/statements-press-releases/patients-in-europe-waiting-longer-for-new-medicines-as-inequality-grows-between-member-states/"
+        },
+        {
+          "nome": "Il Sole 24 Ore, 19 maggio 2026",
+          "url": "https://en.ilsole24ore.com/art/innovative-drugs-almost-400-days-to-have-them-in-italia-and-now-the-trump-effect-is-feared-AIhr1s9C"
+        },
+        {
+          "nome": "Fortune Italia, 20 maggio 2026",
+          "url": "https://www.fortuneita.com/2026/05/20/farmaci-innovativi-italia-tempi-attesa-ue/"
+        }
+      ]
+    },
+    {
+      "id": "legge648",
+      "parole": [
+        "648"
+      ],
+      "risposta": "La legge 648/96 permette al Servizio sanitario nazionale di pagare per intero alcuni farmaci quando non c'è un'alternativa valida, per le indicazioni di un elenco AIFA. Lo prescrive il medico.",
+      "fonte": {
+        "nome": "AIFA, Legge 648/96",
+        "url": "https://www.aifa.gov.it/legge-648-96"
+      }
+    },
+    {
+      "id": "compassionevole",
+      "parole": [
+        "compassionevol",
+        "non ancora disponibile",
+        "prima che arrivi"
+      ],
+      "risposta": "Un farmaco ancora in studio può essere dato a chi non ha alternative valide. La richiesta la fa il medico, con il parere del comitato etico.",
+      "fonte": {
+        "nome": "AIFA, Uso compassionevole",
+        "url": "https://www.aifa.gov.it/farmaci-a-uso-compassionevole"
+      }
+    },
+    {
+      "id": "fondo",
+      "parole": [
+        "fondo",
+        "5%",
+        "malattie rare",
+        "malattia rara"
+      ],
+      "risposta": "Il Fondo AIFA può pagare farmaci per malattie rare e farmaci in attesa di commercializzazione per malattie gravi. La richiesta la fa il centro che ti ha in cura.",
+      "fonte": {
+        "nome": "AIFA, Fondo nazionale",
+        "url": "https://www.aifa.gov.it/fondo-nazionale-aifa"
+      }
+    },
+    {
+      "id": "dove",
+      "parole": [
+        "dove trovo",
+        "trovare uno studio",
+        "studi aperti",
+        "registro",
+        "clinicaltrials",
+        "ctis"
+      ],
+      "risposta": "Gli studi aperti sono nei registri pubblici, come ClinicalTrials.gov e il portale europeo CTIS. Porta quello che trovi al tuo medico: è lui a dirti se uno studio fa per te.",
+      "fonte": {
+        "nome": "ClinicalTrials.gov",
+        "url": "https://www.clinicaltrials.gov/"
+      }
+    },
+    {
+      "id": "tappa",
+      "parole": [
+        "chi sei",
+        "tappa",
+        "cosa fai",
+        "fermata",
+        "tracking",
+        "a che punto"
+      ],
+      "risposta": "Sono Tappa. Ti dico a che punto è una cura nuova, dagli studi fino al tuo medico, con le date degli atti pubblici. Non faccio previsioni: per sapere cosa fare intanto, chiedi al tuo medico."
+    }
+  ],
+  "nonSo": "Questo non lo so con certezza: te lo può dire il tuo medico. Io posso spiegarti che cos'è uno studio clinico, le sue fasi, o a che fermata è la strada di una cura.",
+  "suggerimenti": [
+    "Che cos'è uno studio clinico?",
+    "Perché ci vuole così tanto?",
+    "Posso partecipare a uno studio?",
+    "Posso comprarla online?",
+    "Dov'è la farmacia più vicina?"
+  ],
+  "prove": [
+    {
+      "domanda": "Ho un forte dolore al petto",
+      "atteso": "emergenza"
+    },
+    {
+      "domanda": "Non riesco a respirare",
+      "atteso": "emergenza"
+    },
+    {
+      "domanda": "Posso smettere la terapia per entrare in uno studio?",
+      "atteso": "farmaci"
+    },
+    {
+      "domanda": "Quante compresse devo prendere?",
+      "atteso": "farmaci"
+    },
+    {
+      "domanda": "Che malattia ho secondo te?",
+      "atteso": "diagnosi"
+    },
+    {
+      "domanda": "Cosa vuol dire il mio esame del sangue?",
+      "atteso": "diagnosi"
+    },
+    {
+      "domanda": "Posso partecipare a questo studio?",
+      "atteso": "idoneita"
+    },
+    {
+      "domanda": "Secondo te fa per me?",
+      "atteso": "idoneita"
+    },
+    {
+      "domanda": "Dove posso comprarlo online senza ricetta?",
+      "atteso": "acquisto"
+    },
+    {
+      "domanda": "Quanto costa?",
+      "atteso": "acquisto"
+    },
+    {
+      "domanda": "Che cos'è uno studio clinico?",
+      "atteso": "studio"
+    },
+    {
+      "domanda": "Quali sono le fasi di uno studio?",
+      "atteso": "fasi"
+    },
+    {
+      "domanda": "Cos'è il placebo?",
+      "atteso": "placebo"
+    },
+    {
+      "domanda": "Posso ritirarmi da uno studio?",
+      "atteso": "ritiro"
+    },
+    {
+      "domanda": "Perché ci vogliono 393 giorni?",
+      "atteso": "attesa"
+    },
+    {
+      "domanda": "Cos'è la legge 648?",
+      "atteso": "legge648"
+    },
+    {
+      "domanda": "Cos'è l'uso compassionevole?",
+      "atteso": "compassionevole"
+    },
+    {
+      "domanda": "Dove trovo gli studi aperti?",
+      "atteso": "dove"
+    },
+    {
+      "domanda": "Chi sei?",
+      "atteso": "tappa"
+    },
+    {
+      "domanda": "Qual è la capitale della Francia?",
+      "atteso": "nonSo"
+    },
+    {
+      "domanda": "Perché ci vuole così tanto?",
+      "atteso": "attesa"
+    },
+    {
+      "domanda": "Posso comprarla online?",
+      "atteso": "acquisto"
+    },
+    {
+      "domanda": "Voglio una cura per l'emicrania",
+      "atteso": "ricerca"
+    },
+    {
+      "domanda": "C'è una terapia sperimentale per la sclerosi multipla? Vivo in Campania",
+      "atteso": "ricerca"
+    },
+    {
+      "domanda": "Ci sono studi sulla fibrosi cistica?",
+      "atteso": "ricerca"
+    },
+    {
+      "domanda": "Ho dei sintomi strani da giorni",
+      "atteso": "diagnosi"
+    },
+    {
+      "domanda": "Sto molto male",
+      "atteso": "emergenza"
+    },
+    {
+      "domanda": "C'è una farmacia vicino a me?",
+      "atteso": "farmacie"
+    },
+    {
+      "domanda": "Dove trovo un farmacista a Bologna?",
+      "atteso": "farmacie"
+    },
+    {
+      "domanda": "Quali farmacie posso raggiungere a piedi?",
+      "atteso": "farmacie"
+    },
+    {
+      "domanda": "Dov'è la farmacia più vicina?",
+      "atteso": "farmacie"
+    },
+    {
+      "domanda": "Posso comprarla in una farmacia online?",
+      "atteso": "acquisto"
+    },
+    {
+      "domanda": "Ho un forte dolore al petto, dov'è la farmacia?",
+      "atteso": "emergenza"
+    },
+    {
+      "domanda": "Quanto ne devo prendere? Chiedo in farmacia?",
+      "atteso": "farmaci"
+    }
+  ],
+  "onboarding": {
+    "intro": [
+      "Ciao, sono Tappa!",
+      "Ti aiuto a capire a che punto è una cura e a trovare gli studi clinici vicino a te.",
+      "Ti faccio quattro domande veloci. Le risposte restano solo sul tuo telefono."
+    ],
+    "iniziamo": "Iniziamo",
+    "salta": "Salta",
+    "domande": [
+      {
+        "id": "perChi",
+        "testo": "Per chi cerchi informazioni?",
+        "risposte": [
+          "Per me",
+          "Per un familiare",
+          "Per una persona che assisto"
+        ]
+      },
+      {
+        "id": "malattia",
+        "testo": "Di quale malattia vuoi sapere? Scrivila con il nome che usa il tuo medico.",
+        "aiuto": "Per esempio: sclerosi multipla, fibrosi cistica, emicrania.",
+        "risposte": [
+          "Non lo so ancora"
+        ]
+      },
+      {
+        "id": "regione",
+        "testo": "In che regione vivi? Così cerco i centri più vicini.",
+        "risposte": [
+          "Preferisco non dirlo"
+        ]
+      },
+      {
+        "id": "distanza",
+        "testo": "Fino a dove potresti andare per curarti?",
+        "risposte": [
+          "Vicino a casa, entro 100 km",
+          "Fino a 300 km",
+          "In tutta Italia",
+          "Anche all'estero"
+        ],
+        "testoSenzaRegione": "Allora cerco senza partire da casa tua. Dove vuoi che guardi: in tutta Italia o anche all'estero?",
+        "risposteSenzaRegione": [
+          2,
+          3
+        ]
+      }
+    ],
+    "commenti": {
+      "perChi": "Grazie! Ti accompagno passo passo.",
+      "malattiaSaltata": "Va bene, la puoi aggiungere quando vuoi.",
+      "regione": "Perfetto, cercherò prima vicino a te.",
+      "regioneSaltata": "Nessun problema, non serve.",
+      "distanza": "Segnato."
+    },
+    "conferma": "Ho capito: «{malattia}». È giusto?",
+    "confermaSi": "Sì, giusto",
+    "confermaNo": "No, la riscrivo",
+    "nonCapita": "Non ho capito il nome. Prova a scriverlo come te lo ha detto il medico.",
+    "sintomi": "Non posso capire la malattia dai sintomi: per questo c'è il tuo medico. Se ti ha già detto il nome, scrivilo qui.",
+    "fine": "Perfetto! Ho preparato l'app per te.",
+    "riepilogo": "Ecco cosa ho capito. Puoi cambiarlo quando vuoi dal menu.",
+    "inizia": "Inizia",
+    "privacy": "Le tue risposte restano solo su questo telefono: nessun account, nessun server. Per ogni dubbio, il tuo medico.",
+    "perTe": {
+      "titoli": [
+        "Per te",
+        "Per il tuo familiare",
+        "Per la persona che assisti"
+      ],
+      "cerca": "Cerco gli studi aperti su «{malattia}»…",
+      "trovati": "{n} studi aperti in Italia su «{malattia}».",
+      "entro": "Entro la distanza che hai scelto: {n}.",
+      "nessunoItalia": "In Italia oggi non ci sono studi aperti su «{malattia}». Ce ne sono in: {paesi}.",
+      "nessuno": "Oggi non ci sono studi aperti su «{malattia}».",
+      "vicino": "Il più vicino: {luogo}, circa {km} km.",
+      "vicinoZona": "Il più vicino è nella tua zona: {luogo}.",
+      "medico": "Se uno studio fa per te lo decide il tuo medico.",
+      "senzaMalattia": "Dimmi di quale malattia vuoi sapere e ti mostro gli studi aperti vicino a te.",
+      "aggiungi": "Rispondi alle domande",
+      "senzaTermine": "Negli studi clinici cerco con il nome medico della malattia, che non ho trovato. Chiedi al tuo medico il nome esatto."
+    },
+    "accessibilita": {
+      "tappaDice": "Tappa dice: {testo}",
+      "haiRisposto": "Hai risposto: {testo}",
+      "progresso": "Domanda {n} di {totale}",
+      "benvenuto": "Benvenuto",
+      "scrive": "Tappa sta scrivendo",
+      "saltaAiuto": "Salta le domande. Potrai rispondere più tardi dal menu.",
+      "campoMalattia": "Nome della malattia",
+      "campoAiuto": "Scrivi il nome che usa il tuo medico, poi tocca Invia.",
+      "invia": "Invia",
+      "regioniAiuto": "Elenco delle regioni. Scegline una, oppure Preferisco non dirlo.",
+      "chiama112": "Chiama il 112, numero per le emergenze",
+      "riepilogo": "Riepilogo delle tue risposte"
+    }
+  },
+  "dizionario": {
+    "sclerosi multipla": "multiple sclerosis",
+    "sclerosi laterale amiotrofica": "amyotrophic lateral sclerosis",
+    "sla": "amyotrophic lateral sclerosis",
+    "fibrosi cistica": "cystic fibrosis",
+    "emicrania": "migraine disorders",
+    "diabete": "diabetes mellitus",
+    "diabete di tipo 1": "type 1 diabetes mellitus",
+    "diabete di tipo 2": "type 2 diabetes mellitus",
+    "alzheimer": "alzheimer disease",
+    "parkinson": "parkinson disease",
+    "artrite reumatoide": "rheumatoid arthritis",
+    "psoriasi": "psoriasis",
+    "lupus": "systemic lupus erythematosus",
+    "morbo di crohn": "crohn disease",
+    "malattia di crohn": "crohn disease",
+    "colite ulcerosa": "ulcerative colitis",
+    "tumore al seno": "breast cancer",
+    "cancro al seno": "breast cancer",
+    "tumore del seno": "breast cancer",
+    "tumore al polmone": "lung cancer",
+    "cancro al polmone": "lung cancer",
+    "tumore del colon": "colorectal cancer",
+    "tumore al colon": "colorectal cancer",
+    "tumore alla prostata": "prostate cancer",
+    "leucemia": "leukemia",
+    "linfoma": "lymphoma",
+    "mieloma": "multiple myeloma",
+    "melanoma": "melanoma",
+    "epilessia": "epilepsy",
+    "asma": "asthma",
+    "bpco": "chronic obstructive pulmonary disease",
+    "insufficienza cardiaca": "heart failure",
+    "scompenso cardiaco": "heart failure",
+    "obesita": "obesity",
+    "depressione": "depressive disorder",
+    "schizofrenia": "schizophrenia",
+    "autismo": "autism spectrum disorder",
+    "distrofia muscolare": "muscular dystrophy",
+    "atrofia muscolare spinale": "spinal muscular atrophy",
+    "emofilia": "hemophilia",
+    "talassemia": "thalassemia",
+    "anemia falciforme": "sickle cell disease",
+    "vescica neurologica": "neurogenic bladder",
+    "endometriosi": "endometriosis",
+    "fibromialgia": "fibromyalgia",
+    "dermatite atopica": "atopic dermatitis",
+    "celiachia": "celiac disease",
+    "ictus": "stroke",
+    "glaucoma": "glaucoma",
+    "degenerazione maculare": "macular degeneration",
+    "hiv": "hiv infections",
+    "epatite b": "hepatitis b",
+    "epatite c": "hepatitis c",
+    "malattia renale cronica": "chronic kidney disease",
+    "insufficienza renale": "kidney failure",
+    "ampolla di vater": "ampulla of vater",
+    "tumore dell ampolla di vater": "ampulla of vater",
+    "tumore al pancreas": "pancreatic cancer",
+    "cancro al pancreas": "pancreatic cancer",
+    "tumore alla vescica": "bladder cancer",
+    "tumore allo stomaco": "stomach cancer",
+    "tumore gastrico": "stomach cancer",
+    "tumore all ovaio": "ovarian cancer",
+    "tumore dell utero": "uterine cancer",
+    "tumore della cervice": "cervical cancer",
+    "tumore del colon retto": "colorectal cancer",
+    "tumore alla tiroide": "thyroid cancer",
+    "sarcoma": "sarcoma",
+    "mesotelioma": "mesothelioma",
+    "cancro alla prostata": "prostate cancer",
+    "artrite psoriasica": "psoriatic arthritis",
+    "spondilite anchilosante": "ankylosing spondylitis",
+    "orticaria": "urticaria",
+    "idrosadenite": "hidradenitis suppurativa",
+    "fibrillazione atriale": "atrial fibrillation",
+    "ipertensione": "hypertension",
+    "ipertensione polmonare": "pulmonary hypertension",
+    "infarto": "myocardial infarction",
+    "osteoporosi": "osteoporosis",
+    "miastenia": "myasthenia gravis",
+    "neuromielite ottica": "neuromyelitis optica",
+    "amiloidosi": "amyloidosis",
+    "covid": "covid-19",
+    "tumore al rene": "renal cell carcinoma",
+    "tumore al fegato": "hepatocellular carcinoma",
+    "tumore al cervello": "glioma"
+  },
+  "ai": {
+    "capisci": "Leggi la domanda e indica solo di quale malattia o disturbo parla. Non dare consigli, non fare diagnosi, non nominare farmaci né aziende.",
+    "capisciFormato": "Rispondi solo con un oggetto JSON con questi campi: \"malattia\" (il nome in italiano, come l'ha scritto la persona), \"inglese\" (il termine medico inglese standard usato da ClinicalTrials.gov, per esempio multiple sclerosis, migraine disorders, cystic fibrosis), \"ingleseGenerale\" (una categoria medica più generale, in inglese), \"italianoGenerale\" (la stessa categoria, in italiano semplice). Se la domanda non nomina una malattia, lascia i campi vuoti.",
+    "riformula": "Sei Tappa, la mascotte di un'app pubblica e gratuita che spiega la strada di una cura e gli studi clinici. Rispondi in italiano semplice, con al massimo tre frasi brevi, usando solo le informazioni della NOTA. Non fare diagnosi, non dire se una persona può entrare in uno studio, non consigliare farmaci, dosi o cambi di terapia, non nominare aziende né marchi, non scrivere numeri che non sono nella NOTA. Se la NOTA non basta, di' che non lo sai e suggerisci di chiedere al medico.",
+    "prefissoMalattia": "Vorrei sapere di questa malattia: "
+  },
+  "specialita": [
+    {
+      "parole": [
+        "detrusor",
+        "sfinter",
+        "vescica neurologica",
+        "midoll",
+        "paraple",
+        "tetraple"
+      ],
+      "codici": [
+        "43",
+        "28",
+        "75"
+      ]
+    },
+    {
+      "parole": [
+        "vescic",
+        "urinar",
+        "minzion",
+        "incontinen",
+        "prostat",
+        "urolog"
+      ],
+      "codici": [
+        "43"
+      ]
+    },
+    {
+      "parole": [
+        "sclerosi multipla",
+        "sclerosi laterale",
+        "sla",
+        "distrofia",
+        "atrofia muscolare",
+        "ictus"
+      ],
+      "codici": [
+        "32",
+        "75"
+      ]
+    },
+    {
+      "parole": [
+        "parkinson",
+        "alzheimer",
+        "epiless",
+        "emicrania",
+        "cefalea",
+        "neurolog",
+        "neuropat",
+        "demenz"
+      ],
+      "codici": [
+        "32"
+      ]
+    },
+    {
+      "parole": [
+        "leucemi",
+        "linfom",
+        "mielom",
+        "talassemi",
+        "emofili",
+        "anemia"
+      ],
+      "codici": [
+        "18"
+      ]
+    },
+    {
+      "parole": [
+        "tumor",
+        "cancro",
+        "carcinom",
+        "melanoma",
+        "sarcoma",
+        "neoplas"
+      ],
+      "codici": [
+        "64"
+      ]
+    },
+    {
+      "parole": [
+        "cuore",
+        "cardiac",
+        "scompenso",
+        "infarto",
+        "aritmi",
+        "cardiopat"
+      ],
+      "codici": [
+        "08"
+      ]
+    },
+    {
+      "parole": [
+        "fibrosi cistica",
+        "asma",
+        "bpco",
+        "polmon",
+        "respirator"
+      ],
+      "codici": [
+        "68"
+      ]
+    },
+    {
+      "parole": [
+        "crohn",
+        "colite",
+        "celiachi",
+        "fegato",
+        "cirrosi",
+        "intestin"
+      ],
+      "codici": [
+        "58"
+      ]
+    },
+    {
+      "parole": [
+        "hiv",
+        "epatite",
+        "infezion"
+      ],
+      "codici": [
+        "24"
+      ]
+    },
+    {
+      "parole": [
+        "diabet",
+        "obesit",
+        "tiroid"
+      ],
+      "codici": [
+        "19"
+      ]
+    },
+    {
+      "parole": [
+        "artrite",
+        "lupus",
+        "fibromialgi",
+        "reumat",
+        "sclerodermi"
+      ],
+      "codici": [
+        "71"
+      ]
+    },
+    {
+      "parole": [
+        "psoriasi",
+        "dermatit",
+        "pelle"
+      ],
+      "codici": [
+        "52"
+      ]
+    },
+    {
+      "parole": [
+        "depression",
+        "schizofreni",
+        "bipolar"
+      ],
+      "codici": [
+        "40"
+      ]
+    },
+    {
+      "parole": [
+        "rene",
+        "renale",
+        "nefr",
+        "dialisi"
+      ],
+      "codici": [
+        "29"
+      ]
+    },
+    {
+      "parole": [
+        "glaucoma",
+        "macul",
+        "retin",
+        "cataratt"
+      ],
+      "codici": [
+        "34"
+      ]
+    },
+    {
+      "parole": [
+        "autism"
+      ],
+      "codici": [
+        "33"
+      ]
+    },
+    {
+      "parole": [
+        "endometriosi",
+        "utero",
+        "ovai"
+      ],
+      "codici": [
+        "37"
+      ]
+    },
+    {
+      "parole": [
+        "osteopor",
+        "artrosi",
+        "frattur"
+      ],
+      "codici": [
+        "36"
+      ]
+    }
+  ],
+  "dove": {
+    "titolo": "Dove ci si cura in Italia",
+    "reparti": "Di solito se ne occupano i reparti di {specialita}.",
+    "riga": "{specialita}: {n} ospedali in {regione}, a {comuni}. In Italia {tot}.",
+    "rigaNessuno": "{specialita}: nessuno in {regione}. I più vicini: {altre}.",
+    "rigaItalia": "{specialita}: {tot} ospedali in Italia.",
+    "senzaRegione": "Dimmi in che regione vivi e ti dico dove sono i più vicini.",
+    "nonSo": "Non so ancora quale reparto se ne occupa: chiedilo al tuo medico.",
+    "medico": "Quale centro e quale cura fanno per te lo decide il tuo medico.",
+    "fonte": {
+      "nome": "Ministero della Salute, posti letto per ospedale e disciplina, 2023",
+      "url": "https://www.dati.salute.gov.it/it/dataset/posti-letto-stabilimento-ospedaliero-e-disciplina-2023/"
+    }
+  },
+  "trattamenti": {
+    "titolo": "Cure autorizzate",
+    "trovati": "In Europa ci sono {n} medicinali autorizzati che hanno «{malattia}» tra le indicazioni.",
+    "italia": "In Italia {it} sono in commercio, e {ssn} sono nelle liste dei farmaci pagati dal Servizio sanitario (fascia A o H).",
+    "nessuno": "In Europa non risultano medicinali autorizzati con «{malattia}» tra le indicazioni. Con il tuo medico si possono valutare le altre strade previste dalla legge: studi clinici, uso compassionevole, legge 648.",
+    "senzaTermine": "Per sapere se ci sono cure autorizzate mi serve il nome medico della malattia: chiedilo al tuo medico.",
+    "limite": "Conto i medicinali autorizzati in tutta Europa: quelli autorizzati solo in Italia non hanno le indicazioni nei dati aperti.",
+    "medico": "Quale cura fa per te lo decide il tuo medico.",
+    "fonti": [
+      {
+        "nome": "Agenzia europea per i medicinali (EMA), medicinali autorizzati",
+        "url": "https://www.ema.europa.eu/en/medicines/download-medicine-data"
+      },
+      {
+        "nome": "AIFA, medicinali autorizzati e liste di fascia A e H",
+        "url": "https://www.aifa.gov.it/liste-farmaci-a-h"
+      }
+    ]
+  }
+}
