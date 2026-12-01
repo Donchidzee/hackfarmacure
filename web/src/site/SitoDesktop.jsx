@@ -112,7 +112,7 @@ function Sito({ content, sim }) {
 
       <footer className="sito-footer">
         <div>
-          <b>FarmaCure</b> · Beautiful Hack 2026, MAXXI Roma · Licenza non commerciale
+          <b>FarmaCure</b> · Beautiful Hack 2026, MAXXI Roma · Licenza MIT
         </div>
         <div>Fonti: EMA, AIFA, dati aperti del Ministero della Salute, ClinicalTrials.gov, CTIS. Nulla di ciò che scrivi lascia il tuo dispositivo, tranne il nome inglese di una malattia inviato ai registri pubblici.</div>
         <div className="sito-care">{careAdvice} <a href="tel:112">Chiama il 112</a></div>

@@ -52,4 +52,4 @@ open ios/FarmacoSicuro.xcodeproj                # Xcode 27, iPhone with iOS 26
 ```
 
 ## Licence
-[PolyForm Noncommercial 1.0.0](LICENSE): free for any non-commercial use.
+[MIT](LICENSE).
